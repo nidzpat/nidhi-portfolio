@@ -49,7 +49,9 @@ Every change you commit goes live within about 1–2 minutes.
 
 - Click **Commit changes**.
 
-**A long film over 25 MB?** Upload it to YouTube or Vimeo instead. Put that address in `"link"` and leave `"video": ""`. Still upload a cover image to `work/` and set `"thumb"`. The card then shows a button saying "Watch the full film on youtube.com".
+**Video on Google Drive, YouTube or Vimeo?** Put the share link in `"link"` and leave `"video": ""`. The video then plays inside the site's own pop-up player.
+- **Google Drive:** set the file's sharing to *Anyone with the link → Viewer*.
+- **Covers:** Drive and YouTube supply a cover image automatically. For Vimeo, or to use a nicer cover, upload a JPG to `work/` and set `"thumb"`.
 
 **Replacing the showreel excerpts:** the projects marked `"excerpt": true` are short clips cut from the showreel. Delete those blocks, or edit them, once her real projects are in.
 

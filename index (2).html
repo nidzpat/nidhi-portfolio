@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nidhi Patel — Motion Design</title><meta name="description" content="Nidhi Patel, Motion Design Manager. Showreel and selected work in AI video, character animation, corporate and explainer videos."><meta property="og:title" content="Nidhi Patel — Motion Design"><meta property="og:description" content="Showreel and selected work: AI videos, character animation, corporate and explainer videos."><meta property="og:image" content="thumb.jpg"><meta property="og:type" content="website"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23141215%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%23f2a07b%27/%3E%3C/svg%3E"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<style class="s" id="css">
+/* VOICE: a quiet, cinematic studio reel — confident, warm, few words.
+   IDEA: the site behaves like her showreel's title card: dark stage, a planet arc, one orbiting peach dot.
+   PICTURE: the showreel itself, full width, as the hero; projects as film stills.
+   COLOUR and TYPE: charcoal stage, cream lettering, peach accent from the reel. Josefin Sans display, DM Sans body.
+   LAYOUT: name + intro, reel stage, work by category, about/skills, experience, contact. */
+:root{color-scheme:light dark;--bg:light-dark(#f3eee6,#141215);--bg2:light-dark(#e9e2d6,#1c191d);--card:light-dark(#fffaf2,#211d22);--ink:light-dark(#19161b,#efe6d6);--mut:light-dark(#5f5860,#a79f99);--line:light-dark(#d8cfc1,#332e34);--acc:light-dark(#c4582c,#f2a07b);--acc2:light-dark(#8a6a3e,#d9c29a);--on:light-dark(#fff,#1a1214)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Josefin Sans","DM Sans",sans-serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px)}h3{font-size:20px}
+a{color:inherit}p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,96px) max(5vw,16px)}
+.mut{color:var(--mut)}
+button,.btn{font:500 15px/1 "DM Sans",sans-serif;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn.pri,button.pri{background:var(--acc);border-color:var(--acc);color:var(--on)}
+button:focus-visible,.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.sec-h{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:28px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.mark{font:700 18px "Josefin Sans",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.mark i{width:10px;height:10px;border-radius:50%;background:var(--acc);display:block}
+.nav nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.nav nav a{text-decoration:none;padding:10px 12px;border-radius:8px;color:var(--mut)}.nav nav a:hover{color:var(--ink)}
+@media(max-width:600px){.nav nav a.opt{display:none}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding-bottom:clamp(40px,5vw,72px)}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end;margin-bottom:clamp(24px,3vw,40px);position:relative}
+.hero h1{font-size:clamp(48px,8vw,104px);line-height:.95;font-weight:600}
+.hero h1 span{display:block;font-weight:400;color:var(--acc2)}
+.role{font:600 clamp(18px,2vw,22px) "Josefin Sans",sans-serif;margin-top:18px}
+.tag{color:var(--mut);margin-top:6px}
+.intro{font-size:clamp(17px,1.6vw,19px);max-width:46ch}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.orbit{position:absolute;right:-12vw;top:-18vw;width:min(70vw,820px);aspect-ratio:1;pointer-events:none;opacity:.9}
+.orbit circle.o{fill:none;stroke:var(--line);stroke-width:1.2}
+.orbit .dot{fill:var(--acc);transform-origin:200px 200px;animation:spin 26s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stage{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 30px 80px -30px rgba(0,0,0,.6)}
+.stage video{width:100%;height:100%;display:block;object-fit:cover}
+.play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.45));border:0;border-radius:0;width:100%;height:100%;padding:0;color:#fff}
+.play b{width:clamp(64px,9vw,96px);aspect-ratio:1;border-radius:50%;background:var(--acc);display:grid;place-items:center;transition:transform .25s}
+.play:hover b{transform:scale(1.08)}
+.play small{position:absolute;left:clamp(14px,2vw,24px);bottom:clamp(12px,2vw,20px);font:600 15px "Josefin Sans",sans-serif;letter-spacing:.04em}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:clamp(24px,3vw,40px);border-top:1px solid var(--line);padding-top:24px}
+.stats b{display:block;font:600 clamp(32px,4vw,46px)/1 "Josefin Sans",sans-serif;color:var(--acc)}
+.stats span{color:var(--mut);font-size:15px}
+@media(max-width:760px){.hero .top{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.stats>div{display:flex;gap:14px;align-items:baseline}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div class="ov" id="ov" role="dialog" aria-modal="true"></div><div class="ebar" id="ebar"></div>
+<script src="site-data.js"></script>
+<style class="s">
+/* work */
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{color:var(--mut)}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters button em{font-style:normal;opacity:.6;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(16px,2vw,28px)}
+.card{position:relative;background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.card .th{all:unset;cursor:pointer;display:block;aspect-ratio:16/9;background:var(--bg2) center/cover no-repeat;position:relative}
+.card .th:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.card .th::after{content:"";position:absolute;right:12px;bottom:12px;width:38px;height:38px;border-radius:50%;background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l8 5-8 5z' fill='%23fff'/%3E%3C/svg%3E") center/22px no-repeat;opacity:0;transform:translateY(6px);transition:.2s}
+.card:hover .th::after,.card .th:focus-visible::after{opacity:1;transform:none}
+.card .meta{padding:14px 16px 16px;display:grid;gap:4px}
+.card .cat{font-size:13px;color:var(--acc)}
+.card h3{font-size:19px}
+.card .sub{font-size:14px;color:var(--mut)}
+.badge{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:2px 8px;color:var(--mut);justify-self:start;margin-top:4px}
+.ed{display:none;gap:6px;padding:0 16px 14px;flex-wrap:wrap}
+.editing .ed{display:flex}
+.ed button{min-height:36px;padding:0 12px;font-size:14px}
+.add{border:1.5px dashed var(--line);border-radius:14px;min-height:220px;display:none;place-items:center;text-align:center;color:var(--mut);cursor:pointer;background:transparent;width:100%;font-size:16px}
+.editing .add{display:grid}
+.empty{padding:40px;text-align:center;color:var(--mut);border:1px solid var(--line);border-radius:14px}
+</style>
+<style class="s">
+/* about / experience / contact */
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px)}
+.about .lead{font-size:clamp(19px,2vw,23px);line-height:1.5;margin-top:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips span{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:15px;background:var(--card)}
+.toolg{margin-top:26px}.toolg h3{font-size:17px;color:var(--mut);font-family:"DM Sans",sans-serif;font-weight:500}
+.alt{background:var(--bg2)}
+.job{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(16px,3vw,48px);padding:28px 0;border-top:1px solid var(--line)}
+.job:first-of-type{border-top:0}
+.job h3{font-size:22px}
+.job .per{color:var(--mut);font-size:15px;margin-top:6px}
+.ladder{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:6px}
+.ladder li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;border-left:2px solid var(--acc);padding-left:12px}
+.ladder li span{color:var(--mut);font-size:15px;white-space:nowrap}
+.job ul.pts{margin:0;padding-left:18px;display:grid;gap:6px;max-width:70ch}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:40px}
+.edu div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.contact{text-align:center;position:relative;overflow:hidden}
+.contact h2{font-size:clamp(36px,6vw,72px)}
+.contact .mail{font:600 clamp(20px,3vw,30px) "Josefin Sans",sans-serif;color:var(--acc);text-decoration:none;display:inline-block;margin-top:18px;overflow-wrap:anywhere}
+.socials{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+footer{padding:24px max(5vw,16px);color:var(--mut);font-size:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:760px){.about,.job{grid-template-columns:1fr}.job{gap:10px}}
+</style>
+<style class="s">
+/* modal, drawer, edit bar */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(10,8,10,.78);display:none;align-items:center;justify-content:center;padding:max(3vw,12px)}
+.ov.on{display:flex}
+.player{width:min(1100px,100%);max-height:100%;overflow:auto;background:var(--card);border-radius:16px}
+.emb{position:relative;aspect-ratio:16/9;background:#000;max-height:70vh}.emb iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player video,.player img{width:100%;display:block;background:#000;max-height:70vh;object-fit:contain}
+.player .info{padding:20px 22px 24px;display:grid;gap:10px}
+.player dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0;font-size:15px}
+.player dt{color:var(--mut)}.player dd{margin:0}
+.x{position:fixed;top:12px;right:12px;z-index:60;background:var(--card);width:44px;padding:0;justify-content:center;font-size:20px}
+.form{width:min(720px,100%);max-height:100%;overflow:auto;background:var(--card);border-radius:16px;padding:22px;display:grid;gap:14px}
+.form h3{font-size:22px}
+.form label{display:grid;gap:6px;font-size:14px;color:var(--mut)}
+.form .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.form input,.form textarea,.form select{font:16px/1.4 "DM Sans",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+.form textarea{min-height:90px;resize:vertical}
+.form fieldset{border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:12px;margin:0}
+.form legend{padding:0 6px;font-weight:700;color:var(--ink)}
+.form .acts{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;position:sticky;bottom:-22px;background:var(--card);padding:12px 0 4px}
+.hint{font-size:13px;color:var(--mut)}
+.chk{display:flex!important;align-items:center;gap:8px;grid-template-columns:none}
+.chk input{width:20px;height:20px}
+.ebar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:40;background:var(--ink);color:var(--bg);border-radius:999px;padding:6px;display:none;gap:6px;align-items:center;box-shadow:0 10px 40px rgba(0,0,0,.35);max-width:calc(100% - 24px);flex-wrap:wrap;justify-content:center}
+.ebar.on{display:flex}
+.ebar button{color:var(--bg);border-color:transparent}
+.ebar .st{padding:0 10px;font-size:14px;opacity:.8}
+.ebar button.pri{color:var(--on)}
+.secedit{display:none}.editing .secedit{display:inline-flex}
+.busy{opacity:.6;pointer-events:none}
+</style>
+<script id="app">
+{
+const D0=window.SITE;
+let D=JSON.parse(JSON.stringify(D0)),dirty=false,editing=false,filter='All',ART=null,AS=null;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const local=u=>typeof u==='string'&&(/^\/_blob\/[\w.-]+$/.test(u)||/^(work\/[\w.-]+|reel\.mp4|poster\.jpg)$/.test(u));
+const ext=u=>typeof u==='string'&&/^https:\/\/[^\s"'<>]+$/.test(u);
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return 'link'}};
+const vidInfo=u=>{if(!ext(u))return null;let m;
+  if(/drive\.google\.com/.test(u)&&(m=u.match(/\/d\/([\w-]{10,})/)||u.match(/[?&]id=([\w-]{10,})/)))return{src:'https://drive.google.com/file/d/'+m[1]+'/preview',thumb:'https://drive.google.com/thumbnail?id='+m[1]+'&sz=w1280',name:'Google Drive'};
+  if((m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/))([\w-]{11})/)))return{src:'https://www.youtube-nocookie.com/embed/'+m[1]+'?autoplay=1&rel=0',thumb:'https://i.ytimg.com/vi/'+m[1]+'/hqdefault.jpg',name:'YouTube'};
+  if((m=u.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/([\da-f]+))?/)))return{src:'https://player.vimeo.com/video/'+m[1]+'?autoplay=1'+(m[2]?'&h='+m[2]:''),thumb:'',name:'Vimeo'};
+  return null};
+const thumbOf=p=>local(p.thumb)||ext(p.thumb)?p.thumb:((vidInfo(p.link)||{}).thumb||'');
+
+function render(){
+  const cats=D.categories,P=D.projects;
+  const shown=filter==='All'?P:P.filter(p=>p.category===filter);
+  const L=D.links||{};
+  const soc=[['LinkedIn',L.linkedin],['Behance',L.behance],['Vimeo',L.vimeo],['Instagram',L.instagram],['Download CV',L.cv]].filter(x=>ext(x[1]));
+  const first=String(D.name).split(' ')[0],rest=String(D.name).split(' ').slice(1).join(' ');
+  $('#root').innerHTML=`
+<header class="nav"><div class="wrap"><a class="mark" href="#top"><i></i>${esc(D.name)}</a>
+<nav><a href="#work">Work</a><a href="#about" class="opt">About</a><a href="#experience" class="opt">Experience</a><a href="#contact">Contact</a></nav></div></header>
+<section class="band hero" id="top"><svg class="orbit" viewBox="0 0 400 400" aria-hidden="true"><circle class="o" cx="200" cy="200" r="170"/><circle class="dot" cx="200" cy="30" r="7"/></svg>
+<div class="wrap"><div class="top"><div><h1>${esc(first)}<span>${esc(rest)}</span></h1><p class="role">${esc(D.role)}</p><p class="tag">${esc(D.tagline)}</p></div>
+<div><p class="intro">${esc(D.intro)}</p><div class="cta"><a class="btn pri" href="#work">See the work</a><a class="btn" href="#contact">Get in touch</a><button class="secedit" data-a="profile">Edit profile</button></div></div></div>
+<div class="stage" id="stage">${local(D.reel)?`<video id="reel" playsinline preload="metadata" ${local(D.reelPoster)?`poster="${esc(D.reelPoster)}"`:''} src="${esc(D.reel)}"></video><button class="play" id="playreel" aria-label="Play showreel"><b><svg width="34" height="34" viewBox="0 0 24 24"><path d="M9 7l8 5-8 5z" fill="#fff"/></svg></b><small>Showreel 2026 · ${esc(fmtDur())}</small></button>`:`<div class="empty">Showreel coming soon</div>`}</div>
+<div class="stats">${(D.stats||[]).map(s=>`<div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('')}</div></div></section>
+
+<section class="band" id="work"><div class="wrap"><div class="sec-h"><h2>Selected work</h2>
+<div class="filters" role="group" aria-label="Filter by category">${['All',...cats].map(c=>`<button data-f="${esc(c)}" aria-pressed="${c===filter}">${esc(c)} <em>${c==='All'?P.length:P.filter(p=>p.category===c).length}</em></button>`).join('')}</div></div>
+${filter==='All'?cats.map(c=>{const ps=P.filter(p=>p.category===c);if(!ps.length&&!editing)return '';return `<h3 style="margin:34px 0 16px">${esc(c)}</h3><div class="grid">${ps.map(card).join('')}<button class="add" data-add="${esc(c)}">+ Add a project to ${esc(c)}</button></div>`}).join(''):`<div class="grid">${shown.map(card).join('')}<button class="add" data-add="${esc(filter)}">+ Add a project to ${esc(filter)}</button></div>${!shown.length&&!editing?'<p class="empty">New projects in this category are on the way.</p>':''}`}
+${P.some(p=>p.excerpt)?'<p class="hint" style="margin-top:24px">Cards marked “Showreel excerpt” are short cuts from the 2026 reel, standing in until the full projects are added.</p>':''}
+</div></section>
+
+<section class="band alt" id="about"><div class="wrap about"><div><h2>About</h2><p class="lead">${esc(D.about)}</p>${D.location?`<p class="mut" style="margin-top:14px">Based in ${esc(D.location)}</p>`:''}<button class="secedit" style="margin-top:18px" data-a="profile">Edit about &amp; skills</button></div>
+<div><h3>Skills</h3><div class="chips">${D.skills.map(s=>`<span>${esc(s)}</span>`).join('')}</div>
+${D.tools.map(g=>`<div class="toolg"><h3>${esc(g[0])}</h3><div class="chips">${g[1].map(t=>`<span>${esc(t)}</span>`).join('')}</div></div>`).join('')}</div></div></section>
+
+<section class="band" id="experience"><div class="wrap"><div class="sec-h"><h2>Experience</h2><button class="secedit" data-a="exp">Edit experience</button></div>
+${D.experience.map(j=>`<div class="job"><div><h3>${esc(j.company)}</h3><p class="per">${esc(j.period)}</p></div><div>${j.roles.length>1||j.roles[0]&&j.roles[0][1]!==j.period?`<ul class="ladder">${j.roles.map(r=>`<li><b>${esc(r[0])}</b><span>${esc(r[1]||'')}</span></li>`).join('')}</ul>`:(j.roles[0]?`<p style="margin-bottom:10px"><b>${esc(j.roles[0][0])}</b></p>`:'')}<ul class="pts">${j.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div></div>`).join('')}
+<div class="edu">${D.education.map(e=>`<div><b>${esc(e[0])}</b><p class="mut">${esc(e[1])}</p><p class="mut">${esc(e[2])}</p></div>`).join('')}</div></div></section>
+
+<section class="band alt contact" id="contact"><div class="wrap"><h2>Let’s make something move.</h2><p class="mut" style="margin-top:14px">Open to motion design leadership and senior motion roles.</p>
+<a class="mail" href="mailto:${esc(D.email)}">${esc(D.email)}</a>${D.showPhone&&D.phone?`<p style="margin-top:8px">${esc(D.phone)}</p>`:''}
+<div class="socials"><button data-copy="${esc(D.email)}">Copy email</button>${soc.map(s=>`<a class="btn" href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])} ↗</a>`).join('')}<button class="secedit" data-a="profile">Edit contact &amp; links</button></div></div></section>
+<footer><span>© ${new Date().getFullYear()} ${esc(D.name)}</span><span>${esc(D.role)}</span></footer>`;
+  document.body.classList.toggle('editing',editing);
+  document.title=D.name+' — Motion Design';
+  bar();
+}
+function card(p){
+  const tu=thumbOf(p),th=tu?`style="background-image:url('${esc(tu)}')"`:'';
+  const sub=[p.client,p.year].filter(Boolean).join(' · ');
+  return `<article class="card"><button class="th" data-open="${esc(p.id)}" ${th} aria-label="Play ${esc(p.title)}"></button>
+<div class="meta"><span class="cat">${esc(p.category)}</span><h3>${esc(p.title)}</h3>${sub?`<span class="sub">${esc(sub)}</span>`:''}${p.role?`<span class="sub">${esc(p.role)}</span>`:''}${p.excerpt?'<span class="badge">Showreel excerpt</span>':''}</div>
+<div class="ed"><button data-edit="${esc(p.id)}">Edit</button><button data-mv="${esc(p.id)}|-1" aria-label="Move earlier">↑</button><button data-mv="${esc(p.id)}|1" aria-label="Move later">↓</button><button data-del="${esc(p.id)}">Delete</button></div></article>`;
+}
+let reelDur='';function fmtDur(){return reelDur||'1:11'}
+
+function openPlayer(p){
+  const vi=vidInfo(p.link),tu=thumbOf(p);
+  const v=local(p.video)?`<video src="${esc(p.video)}" controls autoplay playsinline ${tu?`poster="${esc(tu)}"`:''}></video>`:(vi?`<div class="emb"><iframe src="${esc(vi.src)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${esc(p.title)}"></iframe></div>`:(tu?`<img src="${esc(tu)}" alt="">`:''));
+  const rows=[['Client',p.client],['Year',p.year],['My role',p.role],['Tools',p.tools]].filter(r=>r[1]);
+  ov(`<div class="player">${v}<div class="info"><span class="cat" style="color:var(--acc)">${esc(p.category)}</span><h3 style="font-size:28px">${esc(p.title)}</h3>${p.desc?`<p>${esc(p.desc)}</p>`:''}${rows.length?`<dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>`:''}${ext(p.link)?`<p><a class="btn pri" href="${esc(p.link)}" target="_blank" rel="noopener">${vi?'Open on '+esc(vi.name):'Watch the full film on '+esc(host(p.link))} ↗</a></p>`:''}${p.excerpt?'<p class="hint">Short excerpt from the 2026 showreel.</p>':''}</div></div>`);
+}
+function ov(html){const o=$('#ov');o.innerHTML='<button class="x" data-close aria-label="Close">✕</button>'+html;o.classList.add('on');document.body.style.overflow='hidden';o.querySelector('input,textarea,video,button')?.focus?.()}
+function closeOv(){const o=$('#ov');o.querySelectorAll('video').forEach(v=>v.pause());o.classList.remove('on');o.innerHTML='';document.body.style.overflow=''}
+
+/* ---------- editing ---------- */
+function bar(){
+  const b=$('#ebar');if(!ART||!AS){b.classList.remove('on');return}
+  b.classList.add('on');
+  b.innerHTML=editing?`<span class="st">${dirty?'Unsaved changes':'Editing'}</span><button data-a="profile">Profile</button><button data-a="exp">Experience</button><button data-a="cats">Categories</button>${dirty?'<button data-a="discard">Discard</button><button class="pri" data-a="save">Publish changes</button>':'<button data-a="done">Done</button>'}`:`<button data-a="edit">✎ Edit site</button>`;
+}
+const fld=(id,label,val,type='text',hint='')=>`<label>${label}${type==='area'?`<textarea id="${id}">${esc(val)}</textarea>`:`<input id="${id}" type="${type}" value="${esc(val)}">`}${hint?`<span class="hint">${hint}</span>`:''}</label>`;
+const gv=id=>{const e=document.getElementById(id);return e?e.value.trim():''};
+const lines=s=>s.split('\n').map(x=>x.trim()).filter(Boolean);
+
+function editProject(id,cat){
+  const p=D.projects.find(x=>x.id===id)||{id:'p'+Date.now().toString(36),title:'',category:cat||D.categories[0],client:'',year:'',role:'',tools:'',desc:'',video:'',thumb:'',link:'',excerpt:false};
+  ov(`<form class="form" id="pf"><h3>${D.projects.includes(p)?'Edit project':'Add a project'}</h3>
+${fld('f_title','Project title',p.title)}
+<div class="row"><label>Category<select id="f_cat">${D.categories.map(c=>`<option ${c===p.category?'selected':''}>${esc(c)}</option>`).join('')}</select></label>${fld('f_client','Client / brand',p.client)}${fld('f_year','Year',p.year)}</div>
+<div class="row">${fld('f_role','Her role',p.role,'text','e.g. Storyboard, animation, edit')}${fld('f_tools','Tools',p.tools)}</div>
+${fld('f_desc','The brief and what she did (2–3 lines)',p.desc,'area')}
+<fieldset><legend>Video</legend>
+<label>Upload a video (MP4, up to 20 MB)<input id="f_vid" type="file" accept="video/mp4,video/webm"></label>
+<span class="hint" id="vstat">${local(p.video)?'A video is attached. Uploading a new one replaces it.':'No video uploaded yet.'}</span>
+${fld('f_link','Or link to the full film (YouTube, Vimeo, Behance, Google Drive)',p.link,'url','Must start with https://. Best for films over 20 MB.')}
+<label>Cover image (JPG/PNG/WebP)<input id="f_th" type="file" accept="image/jpeg,image/png,image/webp"></label>
+<span class="hint" id="tstat">${local(p.thumb)?'Cover set. Uploading a video makes a new cover automatically unless you add one here.':'If you upload a video, a cover is taken from it automatically.'}</span>
+<label class="chk"><input id="f_ex" type="checkbox" ${p.excerpt?'checked':''}> Mark as “Showreel excerpt”</label></fieldset>
+<p class="hint" id="perr" role="alert"></p>
+<div class="acts"><button type="button" data-close>Cancel</button><button class="pri" type="submit">Save project</button></div></form>`);
+  $('#pf').addEventListener('submit',async e=>{
+    e.preventDefault();const f=e.currentTarget,err=$('#perr');err.textContent='';
+    const t=gv('f_title');if(!t){err.textContent='Add a project title.';return}
+    const link=gv('f_link');if(link&&!ext(link)){err.textContent='The film link must start with https://';return}
+    f.classList.add('busy');
+    try{
+      const vf=$('#f_vid').files[0],tf=$('#f_th').files[0];
+      const np={...p,title:t,category:$('#f_cat').value,client:gv('f_client'),year:gv('f_year'),role:gv('f_role'),tools:gv('f_tools'),desc:gv('f_desc'),link,excerpt:$('#f_ex').checked};
+      if(vf){if(vf.size>20*1048576)throw new Error('That video is over 20 MB. Compress it, or paste a YouTube/Vimeo link instead.');
+        $('#vstat').textContent='Uploading video…';const r=await AS.upload(vf);np.video='/_blob/'+r.id;
+        if(!tf){$('#tstat').textContent='Making a cover from the video…';const b=await grab(vf);if(b){const r2=await AS.upload(b);np.thumb='/_blob/'+r2.id}}}
+      if(tf){if(tf.size>20*1048576)throw new Error('Cover image is over 20 MB.');$('#tstat').textContent='Uploading cover…';const r3=await AS.upload(tf);np.thumb='/_blob/'+r3.id}
+      const i=D.projects.findIndex(x=>x.id===np.id);if(i>=0)D.projects[i]=np;else D.projects.push(np);
+      dirty=true;closeOv();render();
+    }catch(x){f.classList.remove('busy');err.textContent=(x&&x.message)||'Upload failed. Try again.'}
+  });
+}
+function grab(file){return new Promise(res=>{const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';const u=URL.createObjectURL(file);v.src=u;const done=b=>{URL.revokeObjectURL(u);res(b)};
+  v.onloadeddata=()=>{v.currentTime=Math.min(1.5,(v.duration||2)/2)};
+  v.onseeked=()=>{try{const c=document.createElement('canvas');c.width=960;c.height=Math.round(960*(v.videoHeight||540)/(v.videoWidth||960));c.getContext('2d').drawImage(v,0,0,c.width,c.height);c.toBlob(b=>done(b),'image/jpeg',.82)}catch(e){done(null)}};
+  v.onerror=()=>done(null);setTimeout(()=>done(null),15000)})}
+
+function editProfile(){
+  const L=D.links||{};
+  ov(`<form class="form" id="prf"><h3>Profile, about &amp; contact</h3>
+<fieldset><legend>Header</legend><div class="row">${fld('g_name','Name',D.name)}${fld('g_role','Current role',D.role)}</div>${fld('g_tag','Tagline',D.tagline)}${fld('g_intro','Intro line under the name',D.intro,'area')}
+${fld('g_stats','Highlight numbers (one per line: number | label)',(D.stats||[]).map(s=>s.join(' | ')).join('\n'),'area')}</fieldset>
+<fieldset><legend>About</legend>${fld('g_about','About',D.about,'area')}${fld('g_loc','Based in',D.location)}
+${fld('g_skills','Skills (one per line)',D.skills.join('\n'),'area')}
+${fld('g_tools','Tools (one group per line: Group: tool, tool)',D.tools.map(g=>g[0]+': '+g[1].join(', ')).join('\n'),'area')}</fieldset>
+<fieldset><legend>Contact &amp; links</legend><div class="row">${fld('g_email','Email',D.email,'email')}${fld('g_phone','Phone',D.phone)}</div>
+<label class="chk"><input id="g_sp" type="checkbox" ${D.showPhone?'checked':''}> Show phone number on the site</label>
+<div class="row">${fld('g_li','LinkedIn URL',L.linkedin,'url')}${fld('g_be','Behance URL',L.behance,'url')}</div><div class="row">${fld('g_vi','Vimeo URL',L.vimeo,'url')}${fld('g_ig','Instagram URL',L.instagram,'url')}</div>
+${fld('g_cv','CV link (e.g. Google Drive share link)',L.cv,'url','Links must start with https:// to show.')}</fieldset>
+<fieldset><legend>Showreel</legend><label>Replace showreel (MP4, up to 20 MB)<input id="g_reel" type="file" accept="video/mp4,video/webm"></label><span class="hint" id="rstat"></span></fieldset>
+<p class="hint" id="gerr" role="alert"></p><div class="acts"><button type="button" data-close>Cancel</button><button class="pri" type="submit">Apply</button></div></form>`);
+  $('#prf').addEventListener('submit',async e=>{e.preventDefault();const f=e.currentTarget;f.classList.add('busy');
+    try{
+      const rf=$('#g_reel').files[0];
+      if(rf){if(rf.size>20*1048576)throw new Error('Showreel is over 20 MB. Export a lighter version (about 2.5 Mbps at 1080p).');$('#rstat').textContent='Uploading showreel…';const r=await AS.upload(rf);D.reel='/_blob/'+r.id;const b=await grab(rf);if(b){const r2=await AS.upload(b);D.reelPoster='/_blob/'+r2.id}}
+      Object.assign(D,{name:gv('g_name')||D.name,role:gv('g_role'),tagline:gv('g_tag'),intro:gv('g_intro'),about:gv('g_about'),location:gv('g_loc'),email:gv('g_email'),phone:gv('g_phone'),showPhone:$('#g_sp').checked,
+        stats:lines(gv('g_stats')).map(l=>{const [a,...b]=l.split('|');return [a.trim(),b.join('|').trim()]}),
+        skills:lines(gv('g_skills')),
+        tools:lines(gv('g_tools')).map(l=>{const i=l.indexOf(':');return i<0?['Tools',l.split(',').map(s=>s.trim()).filter(Boolean)]:[l.slice(0,i).trim(),l.slice(i+1).split(',').map(s=>s.trim()).filter(Boolean)]}),
+        links:{linkedin:gv('g_li'),behance:gv('g_be'),vimeo:gv('g_vi'),instagram:gv('g_ig'),cv:gv('g_cv')}});
+      dirty=true;closeOv();render();
+    }catch(x){f.classList.remove('busy');$('#gerr').textContent=(x&&x.message)||'Something went wrong. Try again.'}});
+}
+function expToText(){return D.experience.map(j=>['## '+j.company+' | '+j.period,...j.roles.map(r=>r[0]+(r[1]?' | '+r[1]:'')),...j.points.map(p=>'- '+p)].join('\n')).join('\n\n')}
+function editExp(){
+  ov(`<form class="form" id="exf"><h3>Experience &amp; education</h3>
+<p class="hint">Start each company with “## Company | dates”. Then one role per line as “Role | dates”, and one achievement per line starting with “- ”.</p>
+<label>Experience<textarea id="x_exp" style="min-height:340px">${esc(expToText())}</textarea></label>
+${fld('x_edu','Education & training (one per line: Course | Institute | Years)',D.education.map(e=>e.join(' | ')).join('\n'),'area')}
+<div class="acts"><button type="button" data-close>Cancel</button><button class="pri" type="submit">Apply</button></div></form>`);
+  $('#exf').addEventListener('submit',e=>{e.preventDefault();const out=[];let cur=null;
+    for(const l of lines(gv('x_exp'))){if(l.startsWith('##')){const [c,...p]=l.replace(/^#+\s*/,'').split('|');cur={company:c.trim(),period:p.join('|').trim(),roles:[],points:[]};out.push(cur)}
+      else if(!cur)continue;else if(/^[-•]\s*/.test(l))cur.points.push(l.replace(/^[-•]\s*/,''));else{const [r,...p]=l.split('|');cur.roles.push([r.trim(),p.join('|').trim()])}}
+    D.experience=out;D.education=lines(gv('x_edu')).map(l=>{const a=l.split('|').map(s=>s.trim());return [a[0]||'',a[1]||'',a[2]||'']});dirty=true;closeOv();render()});
+}
+function editCats(){
+  ov(`<form class="form" id="cf"><h3>Work categories</h3>${fld('c_list','One category per line, in display order',D.categories.join('\n'),'area')}<p class="hint">Renaming a category here moves its projects with it when the line keeps the same position.</p><div class="acts"><button type="button" data-close>Cancel</button><button class="pri" type="submit">Apply</button></div></form>`);
+  $('#cf').addEventListener('submit',e=>{e.preventDefault();const nc=lines(gv('c_list'));if(!nc.length)return;const old=D.categories;
+    D.projects.forEach(p=>{const i=old.indexOf(p.category);if(i>=0&&nc[i]&&!nc.includes(p.category))p.category=nc[i]});
+    D.categories=nc;if(filter!=='All'&&!nc.includes(filter))filter='All';dirty=true;closeOv();render()});
+}
+function buildDoc(d){
+  const S='scr'+'ipt',css=[...document.querySelectorAll('style.s')].map(s=>'<style class="s"'+(s.id?' id="'+s.id+'"':'')+'>'+s.textContent+'</style>');
+  const json=JSON.stringify(d).replace(/</g,'\\u003c');
+  return '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(d.name)+' — Motion Design</title><link rel="artifact-thumbnail" href="thumb.jpg"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">\n'+css[0]+'\n</head>\n<body>\n<div id="root"></div>\n<div class="ov" id="ov" role="dialog" aria-modal="true"></div><div class="ebar" id="ebar"></div>\n<'+S+' id="data" type="application/json">'+json+'</'+S+'>\n'+css.slice(1).join('\n')+'\n<'+S+' id="app">'+document.getElementById('app').textContent+'</'+S+'>\n</body>\n</html>\n';
+}
+async function save(){
+  const b=$('#ebar');b.classList.add('busy');b.querySelector('.st').textContent='Publishing…';
+  try{await ART.publish(buildDoc(D))}catch(e){b.classList.remove('busy');b.querySelector('.st').textContent=(e&&(e.code||e.message))==='conflict'?'Someone else saved first. Reloading.':'Could not publish. Try again.'}
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,[data-close]');if(!t)return;
+  if(t.matches('[data-close]')&&!t.closest('form')?.classList.contains('busy')){closeOv();return}
+  if(t.id==='playreel'){const v=$('#reel');t.remove();v.controls=true;v.play().catch(()=>{});return}
+  if(t.dataset.f){filter=t.dataset.f;render();return}
+  if(t.dataset.open){const p=D.projects.find(x=>x.id===t.dataset.open);if(p)openPlayer(p);return}
+  if(t.dataset.copy!=null){navigator.clipboard?.writeText(t.dataset.copy).then(()=>{t.textContent='Copied ✓'},()=>{t.textContent=t.dataset.copy});return}
+  if(t.dataset.add){editProject(null,t.dataset.add);return}
+  if(t.dataset.edit){editProject(t.dataset.edit);return}
+  if(t.dataset.mv){const [id,d]=t.dataset.mv.split('|');const P=D.projects,i=P.findIndex(p=>p.id===id);const same=P.map((p,k)=>[p,k]).filter(x=>x[0].category===P[i].category).map(x=>x[1]);const pos=same.indexOf(i),j=same[pos+ +d];if(j==null)return;[P[i],P[j]]=[P[j],P[i]];dirty=true;render();return}
+  if(t.dataset.del){if(t.dataset.sure){D.projects=D.projects.filter(p=>p.id!==t.dataset.del);dirty=true;render()}else{t.dataset.sure=1;t.textContent='Confirm delete';t.style.color='var(--acc)'}return}
+  const a=t.dataset.a;if(!a)return;
+  if(a==='edit'){editing=true;render()}
+  else if(a==='done'){editing=false;render()}
+  else if(a==='profile')editProfile();
+  else if(a==='exp')editExp();
+  else if(a==='cats')editCats();
+  else if(a==='discard'){D=JSON.parse(JSON.stringify(D0));dirty=false;render()}
+  else if(a==='save')save();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#ov').classList.contains('on'))closeOv()});
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+document.addEventListener('loadedmetadata',e=>{if(e.target.id==='reel'&&e.target.duration){const s=Math.round(e.target.duration);reelDur=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');const sm=document.querySelector('.play small');if(sm)sm.textContent='Showreel 2026 · '+reelDur}},true);
+render();
+if(window.claude&&claude.use){Promise.all([claude.use('artifact'),claude.use('assets')]).then(([a,s])=>{ART=a;AS=s;bar()}).catch(()=>{})}
+}
+</script>
+</body>
+</html>
