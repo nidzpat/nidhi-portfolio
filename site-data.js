@@ -199,7 +199,7 @@ window.SITE = {
       "desc": "",
       "video": "",
       "thumb": "",
-      "link": "https://drive.google.com/file/d/1SdyjpVsnRbSwT4oMPWrIHLENLozsBP_W/view?usp=sharing",
+      "link": "https://drive.google.com/file/d/1SdyjpVsnRbSwT4oMPWrIHLENLozsBP_W/view",
       "excerpt": true
     },
     {
