@@ -18,7 +18,7 @@ window.SITE = {
   "phone": "+91 9664787287",
   "showPhone": false,
   "links": {
-    "linkedin": "",
+    "linkedin": "https://www.linkedin.com/in/nidhi-patel-766a63118/",
     "behance": "",
     "vimeo": "",
     "instagram": "",
