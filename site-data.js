@@ -219,15 +219,15 @@ window.SITE = {
     {
       "id": "p3",
       "title": "Moving day at the office",
-      "category": "Character animation",
+      "category": "Explainer Video",
       "client": "",
       "year": "",
       "role": "",
       "tools": "",
       "desc": "",
-      "video": "work/char-office.mp4",
+      "video": "",
       "thumb": "work/char-office.jpg",
-      "link": "",
+      "link": "https://drive.google.com/file/d/1FkEel6CS38eLOM5fkxIrvLkWLXlVReu-/view?pli=1",
       "excerpt": true
     },
     {
