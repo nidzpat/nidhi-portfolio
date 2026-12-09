@@ -211,9 +211,9 @@ window.SITE = {
       "role": "",
       "tools": "",
       "desc": "",
-      "video": "",
-      "thumb": "",
-      "link": "https://drive.google.com/file/d/12GCmwmT6m0kZWkb7zk-0tEdN848mgl5u/view?usp=drive_link",
+      "video": "ai-christmas.mp4",
+      "thumb": "ai-christmas.jpg",
+      "link": "",
       "excerpt": true
     },
     {
