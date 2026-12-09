@@ -198,7 +198,7 @@ window.SITE = {
       "tools": "",
       "desc": "",
       "video": "work/mother_day.mp4",
-      "thumb": "work/mother_day.png",
+      "thumb": "work/mothers-day-cover.jpg",
       "link": "",
       "excerpt": true
     },
