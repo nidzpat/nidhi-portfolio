@@ -197,9 +197,9 @@ window.SITE = {
       "role": "",
       "tools": "",
       "desc": "",
-      "video": "",
-      "thumb": "",
-      "link": "https://drive.google.com/file/d/1SdyjpVsnRbSwT4oMPWrIHLENLozsBP_W/view",
+      "video": "work/mother's_day.mp4",
+      "thumb": "work/mother's_day.png",
+      "link": "",
       "excerpt": true
     },
     {
