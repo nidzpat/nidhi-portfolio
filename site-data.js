@@ -219,7 +219,7 @@ window.SITE = {
     {
       "id": "p3",
       "title": "Moving day at the office",
-      "category": "Explainer Video",
+      "category": "Explainer videos",
       "client": "",
       "year": "",
       "role": "",
