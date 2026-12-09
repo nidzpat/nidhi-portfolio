@@ -200,7 +200,7 @@ window.SITE = {
       "video": "work/mother_day.mp4",
       "thumb": "work/mothers-day-cover.jpg",
       "link": "",
-      "excerpt": true
+      "excerpt": false
     },
     {
       "id": "p2",
@@ -212,9 +212,9 @@ window.SITE = {
       "tools": "",
       "desc": "",
       "video": "work/ai-christmas.mp4",
-      "thumb": "work/ai-christmas.jpg",
+      "thumb": "work/christmas-crochet-cover.jpg",
       "link": "",
-      "excerpt": true
+      "excerpt": false
     },
     {
       "id": "p3",
