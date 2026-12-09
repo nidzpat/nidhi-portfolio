@@ -211,8 +211,8 @@ window.SITE = {
       "role": "",
       "tools": "",
       "desc": "",
-      "video": "ai-christmas.mp4",
-      "thumb": "ai-christmas.jpg",
+      "video": "work/ai-christmas.mp4",
+      "thumb": "work/ai-christmas.jpg",
       "link": "",
       "excerpt": true
     },
