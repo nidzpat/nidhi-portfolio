@@ -232,16 +232,16 @@ window.SITE = {
     },
     {
       "id": "p4",
-      "title": "Write-offs become routine",
-      "category": "Corporate Video",
+      "title": "Mix Medium",
+      "category": "Character Animation",
       "client": "",
       "year": "",
       "role": "",
       "tools": "",
       "desc": "",
-      "video": "work/corp-writeoffs.mp4",
-      "thumb": "work/corp-writeoffs.jpg",
-      "link": "",
+      "video": "",
+      "thumb": "",
+      "link": "https://www.youtube.com/shorts/6R2hxesiVb4",
       "excerpt": true
     },
     {
