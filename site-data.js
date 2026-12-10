@@ -233,7 +233,7 @@ window.SITE = {
     {
       "id": "p4",
       "title": "Mix Medium",
-      "category": "Character Animation",
+      "category": "Character animation",
       "client": "",
       "year": "",
       "role": "",
