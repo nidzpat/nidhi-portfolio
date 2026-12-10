@@ -246,16 +246,16 @@ window.SITE = {
     },
     {
       "id": "p5",
-      "title": "Enterprise data story",
-      "category": "Corporate Video",
-      "client": "HCLTech",
+      "title": "Ideation Master",
+      "category": "Character animation",
+      "client": "",
       "year": "",
       "role": "",
       "tools": "",
       "desc": "",
-      "video": "work/corp-enterprise.mp4",
-      "thumb": "work/corp-enterprise.jpg",
-      "link": "",
+      "video": "",
+      "thumb": "",
+      "link": "https://www.youtube.com/watch?v=RZkcfsR0XfE",
       "excerpt": true
     },
     {
