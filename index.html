@@ -162,7 +162,9 @@ const driveImg=u=>{const m=/drive\.google\.com/.test(u)&&(u.match(/\/d\/([\w-]{1
 const thumbOf=p=>local(p.thumb)?p.thumb:ext(p.thumb)?driveImg(p.thumb):((vidInfo(p.link)||{}).thumb||'');
 
 function render(){
-  const cats=D.categories,P=D.projects;
+  const cats=[...D.categories],P=D.projects;
+  P.forEach(p=>{const c=String(p.category||'Others').trim(),m=cats.find(x=>x.toLowerCase()===c.toLowerCase());if(m)p.category=m;else{cats.push(c);p.category=c}});
+  if(filter!=='All'&&!cats.includes(filter))filter='All';
   const shown=filter==='All'?P:P.filter(p=>p.category===filter);
   const L=D.links||{};
   const soc=[['LinkedIn',L.linkedin],['Behance',L.behance],['Vimeo',L.vimeo],['Instagram',L.instagram],['Download CV',L.cv]].filter(x=>ext(x[1]));

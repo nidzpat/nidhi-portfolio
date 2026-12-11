@@ -185,7 +185,8 @@ window.SITE = {
     "AI Videos",
     "Character animation",
     "Corporate Video",
-    "Explainer videos"
+    "Explainer videos",
+    "Others"
   ],
   "projects": [
     {
