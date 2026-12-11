@@ -261,16 +261,16 @@ window.SITE = {
     },
     {
       "id": "p6",
-      "title": "Why video?",
-      "category": "Explainer videos",
+      "title": "Happy Holidays",
+      "category": "Others",
       "client": "",
       "year": "",
       "role": "",
       "tools": "",
       "desc": "",
-      "video": "work/exp-whyvideo.mp4",
-      "thumb": "work/exp-whyvideo.jpg",
-      "link": "",
+      "video": "",
+      "thumb": "",
+      "link": "https://www.youtube.com/watch?v=96l9UuZJ27M",
       "excerpt": true
     },
     {
