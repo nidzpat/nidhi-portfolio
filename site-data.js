@@ -275,16 +275,16 @@ window.SITE = {
     },
     {
       "id": "p7",
-      "title": "Send money home",
-      "category": "Explainer videos",
-      "client": "DCB Remit",
+      "title": "Skateboard animation",
+      "category": "Character animation",
+      "client": "",
       "year": "",
       "role": "",
       "tools": "",
       "desc": "",
-      "video": "work/exp-remit.mp4",
-      "thumb": "work/exp-remit.jpg",
-      "link": "",
+      "video": "",
+      "thumb": "",
+      "link": "https://www.youtube.com/shorts/xVkHMvaISvc",
       "excerpt": true
     }
   ]
