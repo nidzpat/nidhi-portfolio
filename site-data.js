@@ -304,7 +304,7 @@ window.SITE = {
    {
       "id": "p9",
       "title": "Why Video Works Better Than Text",
-      "category": "Others",
+      "category": "Explainer videos",
       "client": "",
       "year": "",
       "role": "",
