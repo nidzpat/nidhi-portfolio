@@ -201,7 +201,7 @@ window.SITE = {
       "video": "",
       "thumb": "",
       "link": "https://www.youtube.com/shorts/P2bpZLNZmgY",
-      "excerpt": true
+      "excerpt": false
     },
     {
       "id": "p2",
@@ -215,7 +215,7 @@ window.SITE = {
       "video": "",
       "thumb": "",
       "link": "https://www.youtube.com/shorts/0us_2ceNiYw",
-      "excerpt": true
+      "excerpt": false
     },
     {
       "id": "p3",
@@ -229,7 +229,7 @@ window.SITE = {
       "video": "",
       "thumb": "",
       "link": "https://www.youtube.com/watch?v=LZOiPSC6pjA",
-      "excerpt": true
+      "excerpt": false
     },
     {
       "id": "p4",
@@ -243,7 +243,7 @@ window.SITE = {
       "video": "",
       "thumb": "",
       "link": "https://www.youtube.com/shorts/6R2hxesiVb4",
-      "excerpt": true
+      "excerpt": false
     },
     {
       "id": "p5",
@@ -257,7 +257,7 @@ window.SITE = {
       "video": "",
       "thumb": "",
       "link": "https://www.youtube.com/watch?v=RZkcfsR0XfE",
-      "excerpt": true
+      "excerpt": false
     },
     {
       "id": "p6",
@@ -271,7 +271,7 @@ window.SITE = {
       "video": "",
       "thumb": "",
       "link": "https://www.youtube.com/watch?v=96l9UuZJ27M",
-      "excerpt": true
+      "excerpt": false
     },
     {
       "id": "p7",
@@ -285,7 +285,7 @@ window.SITE = {
       "video": "",
       "thumb": "",
       "link": "https://www.youtube.com/shorts/xVkHMvaISvc",
-      "excerpt": true
+      "excerpt": false
     },
    {
       "id": "p8",
@@ -299,7 +299,7 @@ window.SITE = {
       "video": "",
       "thumb": "",
       "link": "https://youtu.be/Df2ZfurVk5k?si=vWExVlOxEIThsupM",
-      "excerpt": true
+      "excerpt": false
    },
    {
       "id": "p9",
@@ -313,7 +313,7 @@ window.SITE = {
       "video": "",
       "thumb": "",
       "link": "https://www.youtube.com/watch?v=Ax1hweU0YGs",
-      "excerpt": true
+      "excerpt": false
    },
    {
       "id": "p10",
@@ -327,7 +327,7 @@ window.SITE = {
       "video": "",
       "thumb": "",
       "link": "https://www.youtube.com/watch?v=rHn-OxleyKI",
-      "excerpt": true
+      "excerpt": false
    },
    {
       "id": "p11",
@@ -341,7 +341,7 @@ window.SITE = {
       "video": "",
       "thumb": "",
       "link": "https://www.youtube.com/watch?v=V8-NVelIJtQ",
-      "excerpt": true
+      "excerpt": false
    }
 
   ]
