@@ -198,10 +198,10 @@ window.SITE = {
       "role": "",
       "tools": "",
       "desc": "",
-      "video": "work/mother_day.mp4",
-      "thumb": "work/mothers-day-cover.jpg",
-      "link": "",
-      "excerpt": false
+      "video": "",
+      "thumb": "",
+      "link": "https://www.youtube.com/shorts/P2bpZLNZmgY",
+      "excerpt": true
     },
     {
       "id": "p2",
@@ -212,14 +212,14 @@ window.SITE = {
       "role": "",
       "tools": "",
       "desc": "",
-      "video": "work/ai-christmas.mp4",
-      "thumb": "work/christmas-crochet-cover.jpg",
-      "link": "",
-      "excerpt": false
+      "video": "",
+      "thumb": "",
+      "link": "https://www.youtube.com/shorts/0us_2ceNiYw",
+      "excerpt": true
     },
     {
       "id": "p3",
-      "title": "Moving day at the office",
+      "title": "Order Assist",
       "category": "Explainer videos",
       "client": "",
       "year": "",
@@ -227,8 +227,8 @@ window.SITE = {
       "tools": "",
       "desc": "",
       "video": "",
-      "thumb": "work/char-office.jpg",
-      "link": "https://drive.google.com/file/d/1FkEel6CS38eLOM5fkxIrvLkWLXlVReu-/view?pli=1",
+      "thumb": "",
+      "link": "https://www.youtube.com/watch?v=LZOiPSC6pjA",
       "excerpt": true
     },
     {
@@ -286,6 +286,63 @@ window.SITE = {
       "thumb": "",
       "link": "https://www.youtube.com/shorts/xVkHMvaISvc",
       "excerpt": true
-    }
+    },
+   {
+      "id": "p8",
+      "title": "Consumer banking",
+      "category": "Corporate Video",
+      "client": "",
+      "year": "",
+      "role": "",
+      "tools": "",
+      "desc": "",
+      "video": "",
+      "thumb": "",
+      "link": "https://youtu.be/Df2ZfurVk5k?si=vWExVlOxEIThsupM",
+      "excerpt": true
+   },
+   {
+      "id": "p9",
+      "title": "Why Video Works Better Than Text",
+      "category": "Others",
+      "client": "",
+      "year": "",
+      "role": "",
+      "tools": "",
+      "desc": "",
+      "video": "",
+      "thumb": "",
+      "link": "https://www.youtube.com/watch?v=Ax1hweU0YGs",
+      "excerpt": true
+   },
+   {
+      "id": "p10",
+      "title": "Qoalesce",
+      "category": "Corporate Video",
+      "client": "",
+      "year": "",
+      "role": "",
+      "tools": "",
+      "desc": "",
+      "video": "",
+      "thumb": "",
+      "link": "https://www.youtube.com/watch?v=rHn-OxleyKI",
+      "excerpt": true
+   },
+   {
+      "id": "p11",
+      "title": "DCB Remit",
+      "category": "Corporate Video",
+      "client": "",
+      "year": "",
+      "role": "",
+      "tools": "",
+      "desc": "",
+      "video": "",
+      "thumb": "",
+      "link": "https://www.youtube.com/watch?v=V8-NVelIJtQ",
+      "excerpt": true
+   }
+
   ]
 };
