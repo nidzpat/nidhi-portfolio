@@ -193,6 +193,20 @@ window.SITE = {
   ],
   "projects": [
     {
+      "id": "p12",
+      "title": "The Last Stop",
+      "category": "AI Videos",
+      "client": "",
+      "year": "",
+      "role": "",
+      "tools": "",
+      "desc": "",
+      "video": "",
+      "thumb": "",
+      "link": "https://www.youtube.com/shorts/tak6hlhbpnM",
+      "excerpt": false
+    },
+   {
       "id": "p1",
       "title": "Mothers' Day",
       "category": "AI Videos",
