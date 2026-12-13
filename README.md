@@ -10,7 +10,12 @@ These are the files for Nidhi's portfolio website, hosted on GitHub Pages.
 | `work/` | Project videos (`.mp4`) and their cover images (`.jpg`) |
 | `thumb.jpg` | Preview image shown when the link is shared on WhatsApp or LinkedIn |
 
-Every change you commit goes live within about 1–2 minutes.
+Every change you commit goes live within about 2–3 minutes. GitHub runs `build.mjs` automatically (see the **Actions** tab). It turns `site-data.js` into the finished site, adding search-engine text, a page for every project at `/projects/<project-name>/`, `sitemap.xml` and `robots.txt`. Don't edit `build.mjs` or `.github/workflows/deploy.yml`.
+
+**Better search results:** fill in `"desc"` for every project (1–2 sentences on the brief and what she did). It's used on the project page, in Google results and in link previews. Optional extra fields:
+- `"alt"`: a description of the cover image
+- `"date"`: the publish date, as `"2025-05-11"`
+- `"slug"`: a custom web address for the project page
 
 ---
 

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nidhi Patel — Motion Design</title><meta name="description" content="Nidhi Patel, Motion Design Manager. Showreel and selected work in AI video, character animation, corporate and explainer videos."><meta property="og:title" content="Nidhi Patel — Motion Design"><meta property="og:description" content="Showreel and selected work: AI videos, character animation, corporate and explainer videos."><meta property="og:image" content="thumb.jpg"><meta property="og:type" content="website"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23141215%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%23f2a07b%27/%3E%3C/svg%3E"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><!--SEO:START--><title>Nidhi Patel — Motion Design</title><meta name="description" content="Nidhi Patel, Motion Design Manager. Showreel and selected work in AI video, character animation, corporate and explainer videos."><!--SEO:END--><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
 <style class="s" id="css">
 /* VOICE: a quiet, cinematic studio reel — confident, warm, few words.
    IDEA: the site behaves like her showreel's title card: dark stage, a planet arc, one orbiting peach dot.
@@ -60,7 +60,7 @@ button:focus-visible,.btn:focus-visible,a:focus-visible,input:focus-visible,text
 </style>
 </head>
 <body>
-<div id="root"></div>
+<div id="root"><!--PRERENDER--></div>
 <div class="ov" id="ov" role="dialog" aria-modal="true"></div><div class="ebar" id="ebar"></div>
 <script src="site-data.js"></script>
 <style class="s">
@@ -74,7 +74,9 @@ button:focus-visible,.btn:focus-visible,a:focus-visible,input:focus-visible,text
 .card .th{all:unset;cursor:pointer;display:block;aspect-ratio:16/9;background:var(--bg2) center/cover no-repeat;position:relative}
 .card .th.nothumb{background:radial-gradient(circle at 78% 30%,color-mix(in srgb,var(--acc) 55%,transparent) 0 9%,transparent 9.5%),radial-gradient(circle at 20% 120%,#3a3238,#141215 60%)}.card .th.nothumb::before{content:attr(data-t);position:absolute;left:18px;bottom:16px;right:64px;color:#efe6d6;font:600 22px/1.15 "Josefin Sans",sans-serif}
 .card .th:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
-.card .th::after{content:"";position:absolute;right:12px;bottom:12px;width:38px;height:38px;border-radius:50%;background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l8 5-8 5z' fill='%23fff'/%3E%3C/svg%3E") center/22px no-repeat;opacity:0;transform:translateY(6px);transition:.2s}
+.card .th::after{content:"";position:absolute;right:12px;bottom:12px;width:38px;height:38px;border-radius:50%;background:var(--acc);opacity:0;transform:translateY(6px);transition:.2s}
+.card .th::before{content:"";position:absolute;z-index:2;right:24px;bottom:23px;width:14px;height:16px;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%);opacity:0;transform:translateY(6px);transition:.2s}.card:hover .th::before,.card .th:focus-visible::before{opacity:1;transform:none}
+.card .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.card .th::after{z-index:1}
 .card:hover .th::after,.card .th:focus-visible::after{opacity:1;transform:none}
 .card .meta{padding:14px 16px 16px;display:grid;gap:4px}
 .card .cat{font-size:13px;color:var(--acc)}
@@ -155,14 +157,17 @@ const ext=u=>typeof u==='string'&&/^https:\/\/[^\s"'<>]+$/.test(u);
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return 'link'}};
 const vidInfo=u=>{if(!ext(u))return null;let m;
   if(/drive\.google\.com/.test(u)&&(m=u.match(/\/d\/([\w-]{10,})/)||u.match(/[?&]id=([\w-]{10,})/)))return{src:'https://drive.google.com/file/d/'+m[1]+'/preview',thumb:'https://drive.google.com/thumbnail?id='+m[1]+'&sz=w1280',name:'Google Drive'};
-  if((m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/))([\w-]{11})/)))return{src:'https://www.youtube-nocookie.com/embed/'+m[1]+'?autoplay=1&rel=0',thumb:'https://i.ytimg.com/vi/'+m[1]+'/hqdefault.jpg',name:'YouTube'};
+  if((m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/))([\w-]{11})/)))return{src:'https://www.youtube-nocookie.com/embed/'+m[1]+'?autoplay=1&rel=0',thumb:'https://i.ytimg.com/vi/'+m[1]+'/hqdefault.jpg',name:'YouTube',short:/\/shorts\//.test(u)};
   if((m=u.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/([\da-f]+))?/)))return{src:'https://player.vimeo.com/video/'+m[1]+'?autoplay=1'+(m[2]?'&h='+m[2]:''),thumb:'',name:'Vimeo'};
   return null};
 const driveImg=u=>{const m=/drive\.google\.com/.test(u)&&(u.match(/\/d\/([\w-]{10,})/)||u.match(/[?&]id=([\w-]{10,})/));return m?'https://lh3.googleusercontent.com/d/'+m[1]+'=w1280':u};
+const slugify=s=>String(s||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60);
+let SLUG={};const mkSlugs=P=>{const seen={};SLUG={};P.forEach(p=>{const b=slugify(p.slug||p.title)||slugify(p.id)||'project';let k=b,i=2;while(seen[k])k=b+'-'+i++;seen[k]=1;SLUG[p.id]=k})};
+const altOf=p=>p.alt||`Still from “${p.title}”, a project in ${p.category} by ${D.name}`;
 const thumbOf=p=>local(p.thumb)?p.thumb:ext(p.thumb)?driveImg(p.thumb):((vidInfo(p.link)||{}).thumb||'');
 
 function render(){
-  const cats=[...D.categories],P=D.projects;
+  const cats=[...D.categories],P=D.projects;mkSlugs(P);
   P.forEach(p=>{const c=String(p.category||'Others').trim(),m=cats.find(x=>x.toLowerCase()===c.toLowerCase());if(m)p.category=m;else{cats.push(c);p.category=c}});
   if(filter!=='All'&&!cats.includes(filter))filter='All';
   const shown=filter==='All'?P:P.filter(p=>p.category===filter);
@@ -175,7 +180,7 @@ function render(){
 <section class="band hero" id="top"><svg class="orbit" viewBox="0 0 400 400" aria-hidden="true"><circle class="o" cx="200" cy="200" r="170"/><circle class="dot" cx="200" cy="30" r="7"/></svg>
 <div class="wrap"><div class="top"><div><h1>${esc(first)}<span>${esc(rest)}</span></h1><p class="role">${esc(D.role)}</p><p class="tag">${esc(D.tagline)}</p></div>
 <div><p class="intro">${esc(D.intro)}</p><div class="cta"><a class="btn pri" href="#work">See the work</a><a class="btn" href="#contact">Get in touch</a><button class="secedit" data-a="profile">Edit profile</button></div></div></div>
-<div class="stage" id="stage">${local(D.reel)?`<video id="reel" playsinline preload="metadata" ${local(D.reelPoster)?`poster="${esc(D.reelPoster)}"`:''} src="${esc(D.reel)}"></video><button class="play" id="playreel" aria-label="Play showreel"><b><svg width="34" height="34" viewBox="0 0 24 24"><path d="M9 7l8 5-8 5z" fill="#fff"/></svg></b><small>Showreel 2026 · ${esc(fmtDur())}</small></button>`:`<div class="empty">Showreel coming soon</div>`}</div>
+<div class="stage" id="stage">${local(D.reel)?`<video id="reel" aria-label="${esc(D.name)} motion design showreel" playsinline preload="metadata" ${local(D.reelPoster)?`poster="${esc(D.reelPoster)}"`:''} src="${esc(D.reel)}"></video><button class="play" id="playreel" aria-label="Play showreel"><b><svg width="34" height="34" viewBox="0 0 24 24"><path d="M9 7l8 5-8 5z" fill="#fff"/></svg></b><small>Showreel 2026 · ${esc(fmtDur())}</small></button>`:`<div class="empty">Showreel coming soon</div>`}</div>
 <div class="stats">${(D.stats||[]).map(s=>`<div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('')}</div></div></section>
 
 <section class="band" id="work"><div class="wrap"><div class="sec-h"><h2>Selected work</h2>
@@ -196,25 +201,25 @@ ${D.experience.map(j=>`<div class="job"><div><h3>${esc(j.company)}</h3><p class=
 <a class="mail" href="mailto:${esc(D.email)}">${esc(D.email)}</a>${D.showPhone&&D.phone?`<p style="margin-top:8px">${esc(D.phone)}</p>`:''}
 <div class="socials"><button data-copy="${esc(D.email)}">Copy email</button>${soc.map(s=>`<a class="btn" href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])} ↗</a>`).join('')}<button class="secedit" data-a="profile">Edit contact &amp; links</button></div></div></section>
 <footer><span>© ${new Date().getFullYear()} ${esc(D.name)}</span><span>${esc(D.role)}</span></footer>`;
-  document.querySelectorAll('.th[data-bg]').forEach(b=>{const i=new Image();i.onload=()=>{if(i.naturalWidth<40){b.style.backgroundImage='';b.classList.add('nothumb')}};i.onerror=()=>{b.style.backgroundImage='';b.classList.add('nothumb')};i.src=b.dataset.bg});
+  document.querySelectorAll('.th img').forEach(i=>{const bad=()=>{const b=i.parentNode;i.remove();b.classList.add('nothumb')};if(i.complete&&i.naturalWidth&&i.naturalWidth<40)bad();else{i.addEventListener('error',bad);i.addEventListener('load',()=>{if(i.naturalWidth<40)bad()})}});
   document.body.classList.toggle('editing',editing);
   document.title=D.name+' — Motion Design';
   bar();
 }
 function card(p){
-  const tu=thumbOf(p),th=(tu?`style="background-image:url('${esc(tu)}')" data-bg="${esc(tu)}"`:'class="th nothumb"')+` data-t="${esc(p.title)}"`;
+  const tu=thumbOf(p),th=(tu?'':'class="th nothumb"')+` data-t="${esc(p.title)}"`;
   const sub=[p.client,p.year].filter(Boolean).join(' · ');
-  return `<article class="card"><button ${tu?'class="th"':''} data-open="${esc(p.id)}" ${th} aria-label="Play ${esc(p.title)}"></button>
+  return `<article class="card"><button ${tu?'class="th"':''} data-open="${esc(p.id)}" ${th} aria-label="Play ${esc(p.title)}">${tu?`<img src="${esc(tu)}" alt="${esc(altOf(p))}" loading="lazy" decoding="async">`:''}</button>
 <div class="meta"><span class="cat">${esc(p.category)}</span><h3>${esc(p.title)}</h3>${sub?`<span class="sub">${esc(sub)}</span>`:''}${p.role?`<span class="sub">${esc(p.role)}</span>`:''}${p.excerpt?'<span class="badge">Showreel excerpt</span>':''}</div>
 <div class="ed"><button data-edit="${esc(p.id)}">Edit</button><button data-mv="${esc(p.id)}|-1" aria-label="Move earlier">↑</button><button data-mv="${esc(p.id)}|1" aria-label="Move later">↓</button><button data-del="${esc(p.id)}">Delete</button></div></article>`;
 }
 let reelDur='';function fmtDur(){return reelDur||'1:11'}
 
 function openPlayer(p){
-  const vi=vidInfo(p.link),tu=thumbOf(p),rm=String(p.ratio||'16:9').match(/^\s*(\d+(?:\.\d+)?)\s*[:x\/]\s*(\d+(?:\.\d+)?)\s*$/),rw=rm?+rm[1]:16,rh=rm?+rm[2]:9;
-  const v=local(p.video)?`<video src="${esc(p.video)}" controls autoplay playsinline ${tu?`poster="${esc(tu)}"`:''}></video>`:(vi?`<div class="embw"><div class="emb" style="aspect-ratio:${rw}/${rh};width:min(100%,calc(70vh*${rw}/${rh}))"><iframe src="${esc(vi.src)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${esc(p.title)}"></iframe></div></div>`:(tu?`<img src="${esc(tu)}" alt="">`:''));
+  const vi=vidInfo(p.link),tu=thumbOf(p),rm=String(p.ratio||(vi&&vi.short?'9:16':'16:9')).match(/^\s*(\d+(?:\.\d+)?)\s*[:x\/]\s*(\d+(?:\.\d+)?)\s*$/),rw=rm?+rm[1]:16,rh=rm?+rm[2]:9;
+  const v=local(p.video)?`<video src="${esc(p.video)}" controls autoplay playsinline ${tu?`poster="${esc(tu)}"`:''}></video>`:(vi?`<div class="embw"><div class="emb" style="aspect-ratio:${rw}/${rh};width:min(100%,calc(70vh*${rw}/${rh}))"><iframe src="${esc(vi.src)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${esc(p.title)}"></iframe></div></div>`:(tu?`<img src="${esc(tu)}" alt="${esc(altOf(p))}">`:''));
   const rows=[['Client',p.client],['Year',p.year],['My role',p.role],['Tools',p.tools]].filter(r=>r[1]);
-  ov(`<div class="player">${v}<div class="info"><span class="cat" style="color:var(--acc)">${esc(p.category)}</span><h3 style="font-size:28px">${esc(p.title)}</h3>${p.desc?`<p>${esc(p.desc)}</p>`:''}${rows.length?`<dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>`:''}${ext(p.link)?`<p><a class="btn pri" href="${esc(p.link)}" target="_blank" rel="noopener">${vi?'Open on '+esc(vi.name):'Watch the full film on '+esc(host(p.link))} ↗</a></p>`:''}${p.excerpt?'<p class="hint">Short excerpt from the 2026 showreel.</p>':''}${vi&&vi.name==='Google Drive'?'<p class="hint">Video not loading? Use the button above to watch it on Google Drive.</p>':''}</div></div>`);
+  ov(`<div class="player">${v}<div class="info"><span class="cat" style="color:var(--acc)">${esc(p.category)}</span><h3 style="font-size:28px">${esc(p.title)}</h3>${p.desc?`<p>${esc(p.desc)}</p>`:''}${rows.length?`<dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>`:''}${ext(p.link)?`<p><a class="btn pri" href="${esc(p.link)}" target="_blank" rel="noopener">${vi?'Open on '+esc(vi.name):'Watch the full film on '+esc(host(p.link))} ↗</a></p>`:''}${SLUG[p.id]?`<p><a href="projects/${esc(SLUG[p.id])}/" class="btn">Project page ↗</a></p>`:''}${p.excerpt?'<p class="hint">Short excerpt from the 2026 showreel.</p>':''}${vi&&vi.name==='Google Drive'?'<p class="hint">Video not loading? Use the button above to watch it on Google Drive.</p>':''}</div></div>`);
 }
 function ov(html){const o=$('#ov');o.innerHTML='<button class="x" data-close aria-label="Close">✕</button>'+html;o.classList.add('on');document.body.style.overflow='hidden';o.querySelector('input,textarea,video,button')?.focus?.()}
 function closeOv(){const o=$('#ov');o.querySelectorAll('video').forEach(v=>v.pause());o.classList.remove('on');o.innerHTML='';document.body.style.overflow=''}
