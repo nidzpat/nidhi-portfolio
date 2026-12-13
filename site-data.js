@@ -93,12 +93,15 @@ window.SITE = {
         ]
       ],
       "points": [
+        "Delivered motion design and visual communication projects primarily for B2B and corporate clients across multiple industries.",
         "Created 2D animations and motion graphics across corporate, explainer, product and promotional videos, including character animation and stock-footage-based videos.",
         "Translated client briefs and scripts into visual storyboards and executed them through animation and motion graphics.",
+        "Led and mentored a cumulative team of 8 creative professionals, including motion designers, graphic designers and interns, reviewing their work, providing creative guidance and training them on animation workflows and production processes.",
+        "Oversaw production and delivery of approximately 8–10 videos per month.",
+        "Managed project allocation and team bandwidth to ensure efficient utilisation of resources across projects.",
         "Remained actively involved in hands-on animation and live projects alongside team management responsibilities.",
-        "Led and mentored motion designers and interns, reviewing their work, providing creative guidance and training them on animation workflows and production processes.",
-        "Led creative production for a YouTube channel for over a year, coordinating with content, motion design and video editing teams, while managing video creation and resource allocation.",
-        "Managed project allocation and team bandwidth to ensure efficient utilisation of resources across projects."
+        "Led creative production for a YouTube channel for over a year, collaborating with a 5–6 member team across content, motion design and video editing, and contributing to approximately 55K subscriber growth through consistent content production and paid promotional campaigns.",
+        "Contributed to internal brand communication and social media content for All In Motion."
       ]
     },
     {
@@ -287,7 +290,7 @@ window.SITE = {
       "link": "https://www.youtube.com/shorts/xVkHMvaISvc",
       "excerpt": false
     },
-   {
+    {
       "id": "p8",
       "title": "Consumer banking",
       "category": "Corporate Video",
@@ -300,8 +303,8 @@ window.SITE = {
       "thumb": "",
       "link": "https://youtu.be/Df2ZfurVk5k?si=vWExVlOxEIThsupM",
       "excerpt": false
-   },
-   {
+    },
+    {
       "id": "p9",
       "title": "Why Video Works Better Than Text",
       "category": "Explainer videos",
@@ -314,8 +317,8 @@ window.SITE = {
       "thumb": "",
       "link": "https://www.youtube.com/watch?v=Ax1hweU0YGs",
       "excerpt": false
-   },
-   {
+    },
+    {
       "id": "p10",
       "title": "Qoalesce",
       "category": "Corporate Video",
@@ -328,8 +331,8 @@ window.SITE = {
       "thumb": "",
       "link": "https://www.youtube.com/watch?v=rHn-OxleyKI",
       "excerpt": false
-   },
-   {
+    },
+    {
       "id": "p11",
       "title": "DCB Remit",
       "category": "Corporate Video",
@@ -342,7 +345,6 @@ window.SITE = {
       "thumb": "",
       "link": "https://www.youtube.com/watch?v=V8-NVelIJtQ",
       "excerpt": false
-   }
-
+    }
   ]
 };
