@@ -190,12 +190,12 @@ ${P.some(p=>p.excerpt)?'<p class="hint" style="margin-top:24px">Cards marked “
 </div></section>
 
 <section class="band alt" id="about"><div class="wrap about"><div><h2>About</h2><p class="lead">${esc(D.about)}</p>${D.location?`<p class="mut" style="margin-top:14px">Based in ${esc(D.location)}</p>`:''}<button class="secedit" style="margin-top:18px" data-a="profile">Edit about &amp; skills</button></div>
-<div><h3>Skills</h3><div class="chips">${D.skills.map(s=>`<span>${esc(s)}</span>`).join('')}</div>
-${D.tools.map(g=>`<div class="toolg"><h3>${esc(g[0])}</h3><div class="chips">${g[1].map(t=>`<span>${esc(t)}</span>`).join('')}</div></div>`).join('')}</div></div></section>
+<div><h3>Core skills</h3>${(D.skills||[]).length&&Array.isArray(D.skills[0])?D.skills.map(g=>`<div class="toolg"><h3>${esc(g[0])}</h3><div class="chips">${(g[1]||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div></div>`).join(''):`<div class="chips">${(D.skills||[]).map(s=>`<span>${esc(s)}</span>`).join('')}</div>`}
+<h3 style="margin-top:36px">Tools &amp; software</h3>${(D.tools||[]).map(g=>`<div class="toolg"><h3>${esc(g[0])}</h3><div class="chips">${(g[1]||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div></div>`).join('')}</div></div></section>
 
 <section class="band" id="experience"><div class="wrap"><div class="sec-h"><h2>Experience</h2><button class="secedit" data-a="exp">Edit experience</button></div>
 ${D.experience.map(j=>`<div class="job"><div><h3>${esc(j.company)}</h3><p class="per">${esc(j.period)}</p></div><div>${j.roles.length>1||j.roles[0]&&j.roles[0][1]!==j.period?`<ul class="ladder">${j.roles.map(r=>`<li><b>${esc(r[0])}</b><span>${esc(r[1]||'')}</span></li>`).join('')}</ul>`:(j.roles[0]?`<p style="margin-bottom:10px"><b>${esc(j.roles[0][0])}</b></p>`:'')}<ul class="pts">${j.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div></div>`).join('')}
-<div class="edu">${D.education.map(e=>`<div><b>${esc(e[0])}</b><p class="mut">${esc(e[1])}</p><p class="mut">${esc(e[2])}</p></div>`).join('')}</div></div></section>
+<h3 style="margin-top:44px">Education &amp; additional training</h3><div class="edu" style="margin-top:16px">${D.education.map(e=>`<div><b>${esc(e[0])}</b><p class="mut">${esc(e[1])}</p><p class="mut">${esc(e[2])}</p></div>`).join('')}</div></div></section>
 
 <section class="band alt contact" id="contact"><div class="wrap"><h2>Let’s make something move.</h2><p class="mut" style="margin-top:14px">Open to motion design leadership and senior motion roles.</p>
 <a class="mail" href="mailto:${esc(D.email)}">${esc(D.email)}</a>${D.showPhone&&D.phone?`<p style="margin-top:8px">${esc(D.phone)}</p>`:''}

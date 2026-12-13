@@ -9,10 +9,10 @@
    ============================================================ */
 window.SITE = {
   "name": "Nidhi Patel",
-  "role": "Motion Design Manager",
-  "tagline": "Animation · Visual storytelling · Generative AI",
+  "role": "Motion Design Manager · Creative Lead",
+  "tagline": "2D Animation · Motion Graphics · Visual Storytelling · Creative Team Leadership · AI-Assisted Production",
   "intro": "I turn briefs and scripts into motion, from storyboard to final frame, across corporate films, explainers, character animation and AI-generated video.",
-  "about": "Motion Design professional with 10+ years of experience in animation, motion graphics and visual storytelling. Skilled in translating creative briefs into visual narratives and storyboards, and executing them through engaging animation. Experienced in leading design teams, managing creative projects and exploring AI-powered visual development and content creation.",
+  "about": "Motion Design Manager with 10+ years of experience in 2D animation, motion graphics and visual storytelling. Experienced in translating creative briefs and scripts into storyboards, visual concepts and finished video content. Combines hands-on animation expertise with creative team leadership, production planning, project allocation and workflow management. Explores AI-assisted image and video generation to support visual development and content creation.",
   "location": "India",
   "email": "nidzpatel2292@gmail.com",
   "phone": "+91 9664787287",
@@ -41,17 +41,48 @@ window.SITE = {
     ]
   ],
   "skills": [
-    "Motion Design & Motion Graphics",
-    "2D Animation",
-    "Visual Storytelling & Storyboarding",
-    "Video Editing",
-    "AI-Assisted Image & Video Generation",
-    "AI Production Workflows",
-    "Team Management & Creative Collaboration"
+    [
+      "Motion Design",
+      [
+        "Motion Graphics",
+        "2D Animation",
+        "Character Animation",
+        "Video Editing"
+      ]
+    ],
+    [
+      "Creative Development",
+      [
+        "Visual Storytelling",
+        "Storyboarding",
+        "Script-to-Visual Translation",
+        "Visual Development"
+      ]
+    ],
+    [
+      "Leadership & Production",
+      [
+        "Creative Team Leadership",
+        "Mentoring",
+        "Creative Review",
+        "Production Planning",
+        "Project Allocation",
+        "Team Bandwidth Management"
+      ]
+    ],
+    [
+      "AI-Assisted Workflows",
+      [
+        "AI Image Generation",
+        "AI Video Generation",
+        "AI-Assisted Visual Development",
+        "AI Production Workflows"
+      ]
+    ]
   ],
   "tools": [
     [
-      "Design & animation",
+      "Design & Animation",
       [
         "Adobe After Effects",
         "Adobe Premiere Pro",
@@ -60,7 +91,7 @@ window.SITE = {
       ]
     ],
     [
-      "AI tools",
+      "AI Tools",
       [
         "Kling AI",
         "Higgsfield",
@@ -93,14 +124,12 @@ window.SITE = {
         ]
       ],
       "points": [
-        "Delivered motion design and visual communication projects primarily for B2B and corporate clients across multiple industries.",
-        "Created 2D animations and motion graphics across corporate, explainer, product and promotional videos, including character animation and stock-footage-based videos.",
-        "Translated client briefs and scripts into visual storyboards and executed them through animation and motion graphics.",
-        "Led and mentored a cumulative team of 8 creative professionals, including motion designers, graphic designers and interns, reviewing their work, providing creative guidance and training them on animation workflows and production processes.",
-        "Oversaw production and delivery of approximately 8–10 videos per month.",
-        "Managed project allocation and team bandwidth to ensure efficient utilisation of resources across projects.",
+        "Led and mentored a cumulative team of 8 creative professionals, including motion designers, graphic designers and interns; provided creative direction, feedback and workflow training.",
+        "Oversaw production and delivery of approximately 8–10 videos per month, managing project allocation and team bandwidth across concurrent projects.",
         "Remained actively involved in hands-on animation and live projects alongside team management responsibilities.",
-        "Led creative production for a YouTube channel for over a year, collaborating with a 5–6 member team across content, motion design and video editing, and contributing to approximately 55K subscriber growth through consistent content production and paid promotional campaigns.",
+        "Delivered 2D animations and motion graphics for B2B and corporate clients across corporate, explainer, product and promotional video formats.",
+        "Translated client briefs and scripts into storyboards and visual narratives, then executed them through animation and motion graphics.",
+        "Led creative production for a YouTube channel for over a year, collaborating with a 5–6 member team and contributing to approximately 55K subscriber growth through consistent content production and paid promotional campaigns.",
         "Contributed to internal brand communication and social media content for All In Motion."
       ]
     },
@@ -115,8 +144,7 @@ window.SITE = {
       ],
       "points": [
         "Created corporate videos and motion graphics, translating scripts into visual narratives.",
-        "Designed visuals and assets independently and animated scenes to bring video concepts to life.",
-        "Worked on individual animation projects, contributing to video production from visual development through final execution."
+        "Designed visual assets independently and animated scenes from visual development through final execution."
       ]
     },
     {
@@ -155,7 +183,7 @@ window.SITE = {
         ]
       ],
       "points": [
-        "Designed and animated on-screen graphics for live television shopping shows, including product pricing, features and promotional plates."
+        "Designed and animated on-screen graphics for live television shopping shows, including product pricing, features and promotional plates; gained hands-on experience in After Effects and motion graphics."
       ]
     },
     {
@@ -168,7 +196,7 @@ window.SITE = {
         ]
       ],
       "points": [
-        "Embedded systems software development in C and C++, instrument testing and production dispatch."
+        "Worked on embedded systems software development using C and C++, along with instrument testing and production dispatch activities."
       ]
     }
   ],
@@ -179,9 +207,9 @@ window.SITE = {
       "2010 – 2014"
     ],
     [
-      "Graphic & Web Designing",
+      "Graphic and Web Design",
       "Arena Animation",
-      "2014"
+      "2016"
     ]
   ],
   "categories": [
@@ -206,7 +234,7 @@ window.SITE = {
       "link": "https://www.youtube.com/shorts/tak6hlhbpnM",
       "excerpt": false
     },
-   {
+    {
       "id": "p1",
       "title": "Mothers' Day",
       "category": "AI Videos",

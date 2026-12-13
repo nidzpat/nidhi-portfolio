@@ -77,7 +77,7 @@ const person = {
   description: D.about, ...(D.email ? { email: 'mailto:' + D.email } : {}),
   ...(D.location ? { homeLocation: { '@type': 'Place', name: D.location } } : {}),
   ...(sameAs.length ? { sameAs } : {}),
-  knowsAbout: [...(D.skills || []), ...(D.tools || []).flatMap(g => g[1] || [])],
+  knowsAbout: [...(D.skills || []).flatMap(s => Array.isArray(s) ? (s[1] || []) : [s]), ...(D.tools || []).flatMap(g => g[1] || [])],
   ...(D.experience && D.experience[0] ? { worksFor: { '@type': 'Organization', name: D.experience[0].company } } : {}),
   ...(D.education && D.education.length ? { alumniOf: D.education.map(e => ({ '@type': 'EducationalOrganization', name: e[1] })) } : {}),
 };
@@ -117,11 +117,11 @@ function prerenderHome() {
 <section id="work"><h2>Selected work</h2>
 ${byCat.map(([c, ps]) => `<h3>${esc(c)}</h3><ul>${ps.map(p => { const t = thumbRel(p); return `<li><a href="projects/${p._slug}/">${t ? `<img src="${esc(t)}" alt="${esc(altOf(p))}" width="480" height="270" loading="lazy">` : ''}<strong>${esc(p.title)}</strong></a>${p.client ? ` <span>${esc(p.client)}</span>` : ''}<p>${esc(descOf(p))}</p></li>`; }).join('')}</ul>`).join('\n')}
 </section>
-<section id="about"><h2>About</h2><p>${esc(D.about)}</p><h3>Skills</h3><ul>${(D.skills || []).map(s => `<li>${esc(s)}</li>`).join('')}</ul>
-${(D.tools || []).map(g => `<h3>${esc(g[0])}</h3><ul>${g[1].map(t => `<li>${esc(t)}</li>`).join('')}</ul>`).join('')}</section>
+<section id="about"><h2>About</h2><p>${esc(D.about)}</p><h3>Core skills</h3>${(D.skills || []).map(s => Array.isArray(s) ? `<h4>${esc(s[0])}</h4><ul>${(s[1] || []).map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : `<ul><li>${esc(s)}</li></ul>`).join('')}<h3>Tools &amp; software</h3>
+${(D.tools || []).map(g => `<h4>${esc(g[0])}</h4><ul>${g[1].map(t => `<li>${esc(t)}</li>`).join('')}</ul>`).join('')}</section>
 <section id="experience"><h2>Experience</h2>
 ${(D.experience || []).map(j => `<article><h3>${esc(j.company)}</h3><p>${esc(j.period)}</p><ul>${j.roles.map(r => `<li>${esc(r[0])}${r[1] ? ' — ' + esc(r[1]) : ''}</li>`).join('')}</ul><ul>${j.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul></article>`).join('\n')}
-<h3>Education</h3><ul>${(D.education || []).map(e => `<li>${esc(e[0])}, ${esc(e[1])}, ${esc(e[2])}</li>`).join('')}</ul></section>
+<h3>Education &amp; additional training</h3><ul>${(D.education || []).map(e => `<li>${esc(e[0])}, ${esc(e[1])}, ${esc(e[2])}</li>`).join('')}</ul></section>
 <section id="contact"><h2>Contact</h2><p><a href="mailto:${esc(D.email)}">${esc(D.email)}</a></p><ul>${links.map(x => `<li><a href="${esc(x[1])}">${esc(x[0])}</a></li>`).join('')}</ul></section>
 </main></div>`;
 }
