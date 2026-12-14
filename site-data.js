@@ -16,7 +16,7 @@ window.SITE = {
   "location": "India",
   "email": "nidzpatel2292@gmail.com",
   "phone": "+91 9664787287",
-  "showPhone": false,
+  "showPhone": true,
   "links": {
     "linkedin": "https://www.linkedin.com/in/nidhi-patel-766a63118/",
     "behance": "",
