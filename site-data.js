@@ -231,7 +231,7 @@ window.SITE = {
       "desc": "",
       "video": "",
       "thumb": "",
-      "link": "https://www.youtube.com/shorts/tak6hlhbpnM",
+      "link": "https://youtu.be/rjXG7E_XMjk?si=2BW7bPgSVkwLNGqm",
       "excerpt": false
     },
     {
