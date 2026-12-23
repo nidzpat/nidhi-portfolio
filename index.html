@@ -171,6 +171,7 @@ footer{padding:24px max(5vw,16px);color:var(--mut);font-size:14px;border-top:1px
 .cur.on{opacity:1}.cur.big{width:74px;height:74px;margin:-37px 0 0 -37px}.cur b{opacity:0;transition:opacity .2s}.cur.big b{opacity:1}
 @media (hover:none),(pointer:coarse){.cur{display:none}}
 .ov.on~.cur{display:none}
+.card .th,.fimg,.stage .play,.stage video{cursor:pointer}
 .hascur .card .th:not(.nothumb)::before,.hascur .card .th:not(.nothumb)::after{display:none}
 .pnav{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .pnav .pn{display:flex;gap:8px}.pnav .pn button{width:44px;padding:0;justify-content:center}
@@ -346,8 +347,9 @@ document.addEventListener('pointermove',e=>{
   c.classList.add('tilt');c.style.transform=`perspective(900px) translateY(-6px) rotateX(${(-y*5).toFixed(2)}deg) rotateY(${(x*6).toFixed(2)}deg)`;
 },{passive:true});
 document.addEventListener('pointerleave',()=>document.querySelectorAll('.card.tilt').forEach(x=>{x.classList.remove('tilt');x.style.transform=''}));
-/* cursor dot: the orbit's peach dot follows the pointer and grows into "Play" over work */
-(()=>{if(RM.matches||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+/* custom cursor dot: switched off (normal pointer). Set CURSOR_DOT=true to bring it back */
+const CURSOR_DOT=false;
+(()=>{if(!CURSOR_DOT||RM.matches||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
   document.documentElement.classList.add('hascur');const d=document.createElement('div');d.className='cur';d.setAttribute('aria-hidden','true');d.innerHTML='<b>Play</b>';const lab=d.querySelector('b');document.body.appendChild(d);
   let tx=-100,ty=-100,x=-100,y=-100;
   const upd=()=>{const el=document.elementFromPoint(tx,ty);const t=el&&el.closest&&el.closest('.card .th,.fimg,#playreel');lab.textContent=(t&&t.id==='playreel'&&$('#stage').classList.contains('previewing'))?'Sound':'Play';d.classList.toggle('big',!!t&&!$('#ov').classList.contains('on'))};
