@@ -38,7 +38,7 @@ button:focus-visible,.btn:focus-visible,a:focus-visible,input:focus-visible,text
 .hero{position:relative;overflow:hidden;padding-bottom:clamp(40px,5vw,72px)}
 .hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end;margin-bottom:clamp(24px,3vw,40px);position:relative}
 .hero h1{font-size:clamp(48px,8vw,104px);line-height:.95;font-weight:600}
-.hero h1 span{display:block;font-weight:400;color:var(--acc2)}
+.hero h1 .ln:nth-child(2){font-weight:400;color:var(--acc2)}
 .role{font:600 clamp(18px,2vw,22px) "Josefin Sans",sans-serif;margin-top:18px}
 .tag{color:var(--mut);margin-top:6px}
 .intro{font-size:clamp(17px,1.6vw,19px);max-width:46ch}
@@ -146,6 +146,35 @@ footer{padding:24px max(5vw,16px);color:var(--mut);font-size:14px;border-top:1px
 .secedit{display:none}.editing .secedit{display:inline-flex}
 .busy{opacity:.6;pointer-events:none}
 </style>
+<style class="s">
+/* interactive layer: status chip, reveals, card hover, AI badge, tools marquee, cursor dot, player nav */
+.status{display:inline-flex;align-items:center;gap:10px;margin-top:16px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;background:var(--card)}
+.status i{width:8px;height:8px;border-radius:50%;background:#3fae6a;box-shadow:0 0 0 0 rgba(63,174,106,.6);animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(63,174,106,0)}100%{box-shadow:0 0 0 0 rgba(63,174,106,0)}}
+.hero h1 .ln{display:block;overflow:hidden}.hero h1 .ln>span{display:inline-block;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}.hero h1 .ln:nth-child(2)>span{animation-delay:.12s}
+@keyframes rise{from{transform:translateY(105%)}}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.card{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s;will-change:transform}
+.card:hover{box-shadow:0 22px 50px -24px rgba(0,0,0,.45);border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+.card .th img{transition:transform .7s cubic-bezier(.2,.7,.2,1)}.card:hover .th img{transform:scale(1.05)}
+.aib{position:absolute;z-index:3;left:12px;top:12px;font:600 12px/1 "DM Sans",sans-serif;letter-spacing:.04em;padding:6px 10px;border-radius:99px;background:rgba(20,18,21,.72);color:#f2a07b;backdrop-filter:blur(6px);border:1px solid rgba(242,160,123,.35)}
+.card .desc{font-size:14px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px}
+.card .tl{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.card .tl span{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:2px 9px;color:var(--mut)}
+.marq{overflow:hidden;border-block:1px solid var(--line);padding:16px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marq>div{display:flex;width:max-content;animation:marq 38s linear infinite}.marq:hover>div{animation-play-state:paused}
+.marq span{font:600 clamp(18px,2vw,24px) "Josefin Sans",sans-serif;color:var(--mut);padding:0 26px;display:flex;align-items:center;gap:52px;white-space:nowrap}
+.marq span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc)}
+@keyframes marq{to{transform:translateX(-50%)}}
+.cur{position:fixed;left:0;top:0;z-index:70;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--acc);pointer-events:none;display:grid;place-items:center;color:var(--on);font:600 13px "DM Sans",sans-serif;transition:width .25s,height .25s,margin .25s,opacity .25s;opacity:0}
+.cur.on{opacity:1}.cur.big{width:74px;height:74px;margin:-37px 0 0 -37px}.cur b{opacity:0;transition:opacity .2s}.cur.big b{opacity:1}
+@media (hover:none),(pointer:coarse){.cur{display:none}}
+.ov.on~.cur{display:none}
+.hascur .card .th:not(.nothumb)::before,.hascur .card .th:not(.nothumb)::after{display:none}
+.pnav{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.pnav .pn{display:flex;gap:8px}.pnav .pn button{width:44px;padding:0;justify-content:center}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.cur{display:none}.hero h1 .ln>span{animation:none}}
+</style>
 <script id="app">
 {
 const D0=window.SITE;
@@ -178,10 +207,11 @@ function render(){
 <header class="nav"><div class="wrap"><a class="mark" href="#top"><i></i>${esc(D.name)}</a>
 <nav><a href="#work">Work</a><a href="#about" class="opt">About</a><a href="#experience" class="opt">Experience</a><a href="#contact">Contact</a></nav></div></header>
 <section class="band hero" id="top"><svg class="orbit" viewBox="0 0 400 400" aria-hidden="true"><circle class="o" cx="200" cy="200" r="170"/><circle class="dot" cx="200" cy="30" r="7"/></svg>
-<div class="wrap"><div class="top"><div><h1>${esc(first)}<span>${esc(rest)}</span></h1><p class="role">${esc(D.role)}</p><p class="tag">${esc(D.tagline)}</p></div>
+<div class="wrap"><div class="top"><div><h1><span class="ln"><span>${esc(first)}</span></span><span class="ln"><span>${esc(rest)}</span></span></h1><p class="role">${esc(D.role)}</p><p class="tag">${esc(D.tagline)}</p>${D.status?`<p class="status"><i aria-hidden="true"></i>${esc(D.status)}</p>`:''}</div>
 <div><p class="intro">${esc(D.intro)}</p><div class="cta"><a class="btn pri" href="#work">See the work</a><a class="btn" href="#contact">Get in touch</a><button class="secedit" data-a="profile">Edit profile</button></div></div></div>
 <div class="stage" id="stage">${local(D.reel)?`<video id="reel" aria-label="${esc(D.name)} motion design showreel" playsinline preload="metadata" ${local(D.reelPoster)?`poster="${esc(D.reelPoster)}"`:''} src="${esc(D.reel)}"></video><button class="play" id="playreel" aria-label="Play showreel"><b><svg width="34" height="34" viewBox="0 0 24 24"><path d="M9 7l8 5-8 5z" fill="#fff"/></svg></b><small>Showreel 2026 · ${esc(fmtDur())}</small></button>`:`<div class="empty">Showreel coming soon</div>`}</div>
-<div class="stats">${(D.stats||[]).map(s=>`<div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('')}</div></div></section>
+<div class="stats">${(D.stats||[]).map(s=>`<div><b data-n="${esc(s[0])}">${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('')}</div></div></section>
+${toolList().length?`<div class="marq" aria-label="Tools: ${esc(toolList().join(', '))}" role="img"><div aria-hidden="true">${[0,1].map(()=>toolList().map(t=>`<span>${esc(t)}</span>`).join('')).join('')}</div></div>`:''}
 
 <section class="band" id="work"><div class="wrap"><div class="sec-h"><h2>Selected work</h2>
 <div class="filters" role="group" aria-label="Filter by category">${['All',...cats].map(c=>`<button data-f="${esc(c)}" aria-pressed="${c===filter}">${esc(c)} <em>${c==='All'?P.length:P.filter(p=>p.category===c).length}</em></button>`).join('')}</div></div>
@@ -205,24 +235,73 @@ ${D.experience.map(j=>`<div class="job"><div><h3>${esc(j.company)}</h3><p class=
   document.body.classList.toggle('editing',editing);
   document.title=D.name+' — Motion Design';
   bar();
+  enhance();
 }
 function card(p){
   const tu=thumbOf(p),th=(tu?'':'class="th nothumb"')+` data-t="${esc(p.title)}"`;
   const sub=[p.client,p.year].filter(Boolean).join(' · ');
-  return `<article class="card"><button ${tu?'class="th"':''} data-open="${esc(p.id)}" ${th} aria-label="Play ${esc(p.title)}">${tu?`<img src="${esc(tu)}" alt="${esc(altOf(p))}" loading="lazy" decoding="async">`:''}</button>
-<div class="meta"><span class="cat">${esc(p.category)}</span><h3>${esc(p.title)}</h3>${sub?`<span class="sub">${esc(sub)}</span>`:''}${p.role?`<span class="sub">${esc(p.role)}</span>`:''}${p.excerpt?'<span class="badge">Showreel excerpt</span>':''}</div>
+  const tl=String(p.tools||'').split(',').map(s=>s.trim()).filter(Boolean).slice(0,4);
+  return `<article class="card"><button ${tu?'class="th"':''} data-open="${esc(p.id)}" ${th} aria-label="Play ${esc(p.title)}">${p.ai?'<span class="aib">AI-assisted</span>':''}${tu?`<img src="${esc(tu)}" alt="${esc(altOf(p))}" loading="lazy" decoding="async">`:''}</button>
+<div class="meta"><span class="cat">${esc(p.category)}</span><h3>${esc(p.title)}</h3>${sub?`<span class="sub">${esc(sub)}</span>`:''}${p.role?`<span class="sub">${esc(p.role)}</span>`:''}${p.desc?`<p class="desc">${esc(p.desc)}</p>`:''}${tl.length?`<div class="tl">${tl.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}${p.excerpt?'<span class="badge">Showreel excerpt</span>':''}</div>
 <div class="ed"><button data-edit="${esc(p.id)}">Edit</button><button data-mv="${esc(p.id)}|-1" aria-label="Move earlier">↑</button><button data-mv="${esc(p.id)}|1" aria-label="Move later">↓</button><button data-del="${esc(p.id)}">Delete</button></div></article>`;
 }
 let reelDur='';function fmtDur(){return reelDur||'1:11'}
+let CUR=null,OPENER=null;
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const toolList=()=>(D.tools||[]).flatMap(g=>Array.isArray(g)?(g[1]||[]):[g]).map(t=>String(t).replace(/^Adobe /,'')).filter(Boolean);
+const curList=()=>filter==='All'?D.categories.flatMap(c=>D.projects.filter(p=>p.category===c)).concat(D.projects.filter(p=>!D.categories.includes(p.category))):D.projects.filter(p=>p.category===filter);
+function stepPlayer(d){const L=curList();if(!CUR||L.length<2)return;const i=L.findIndex(x=>x.id===CUR);const n=L[(i+d+L.length)%L.length];if(n){$('#ov').querySelectorAll('video').forEach(v=>v.pause());openPlayer(n)}}
+
+/* ---------- motion layer: reveals, count-up, tilt, cursor dot, orbit ---------- */
+let IO=null;
+function enhance(){
+  if(editing)return;
+  const els=document.querySelectorAll('#work .sec-h,#work h3,.card,.about>div,.job,.edu>div,.contact .wrap>*');
+  if(RM.matches||!('IntersectionObserver' in window)){countUp(true);return}
+  IO&&IO.disconnect();
+  IO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');IO.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+  const seen=new Map();
+  els.forEach(el=>{const par=el.parentElement;const i=seen.get(par)||0;seen.set(par,i+1);el.style.setProperty('--d',Math.min(i,5)*0.07+'s');el.classList.add('rv');IO.observe(el)});
+  const st=document.querySelector('.stats');if(st){const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){countUp(false);o.disconnect()}});o.observe(st)}
+}
+function countUp(instant){
+  document.querySelectorAll('.stats b[data-n]').forEach(b=>{const raw=b.dataset.n,m=raw.match(/^(\d+)(.*)$/);if(!m||instant){b.textContent=raw;return}
+    const end=+m[1],suf=m[2],t0=performance.now(),dur=1100;
+    const tick=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);b.textContent=Math.round(end*e)+suf;if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)});
+}
+/* card tilt (fine pointers only) */
+document.addEventListener('pointermove',e=>{
+  if(RM.matches||e.pointerType!=='mouse'||editing)return;
+  const c=e.target.closest&&e.target.closest('.card');
+  document.querySelectorAll('.card.tilt').forEach(x=>{if(x!==c){x.classList.remove('tilt');x.style.transform=''}});
+  if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  c.classList.add('tilt');c.style.transform=`perspective(900px) translateY(-6px) rotateX(${(-y*5).toFixed(2)}deg) rotateY(${(x*6).toFixed(2)}deg)`;
+},{passive:true});
+document.addEventListener('pointerleave',()=>document.querySelectorAll('.card.tilt').forEach(x=>{x.classList.remove('tilt');x.style.transform=''}));
+/* cursor dot: the orbit's peach dot follows the pointer and grows into "Play" over work */
+(()=>{if(RM.matches||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+  document.documentElement.classList.add('hascur');const d=document.createElement('div');d.className='cur';d.setAttribute('aria-hidden','true');d.innerHTML='<b>Play</b>';document.body.appendChild(d);
+  let tx=-100,ty=-100,x=-100,y=-100;
+  const upd=()=>{const el=document.elementFromPoint(tx,ty);const t=el&&el.closest&&el.closest('.card .th,#playreel');d.classList.toggle('big',!!t&&!$('#ov').classList.contains('on'))};
+  addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;tx=e.clientX;ty=e.clientY;d.classList.add('on');upd()},{passive:true});
+  addEventListener('scroll',upd,{passive:true});document.addEventListener('click',()=>setTimeout(upd,50));
+  document.addEventListener('pointerleave',()=>d.classList.remove('on'));
+  const loop=()=>{x+=(tx-x)*.22;y+=(ty-y)*.22;d.style.transform=`translate(${x}px,${y}px)`;requestAnimationFrame(loop)};loop();
+})();
+addEventListener('beforeprint',()=>document.querySelectorAll('.rv').forEach(e=>e.classList.add('in')));
+/* orbit drifts with scroll */
+addEventListener('scroll',()=>{if(RM.matches)return;const o=document.querySelector('.orbit');if(o)o.style.transform=`rotate(${(scrollY*0.04).toFixed(2)}deg)`},{passive:true});
 
 function openPlayer(p){
   const vi=vidInfo(p.link),tu=thumbOf(p),rm=String(p.ratio||(vi&&vi.short?'9:16':'16:9')).match(/^\s*(\d+(?:\.\d+)?)\s*[:x\/]\s*(\d+(?:\.\d+)?)\s*$/),rw=rm?+rm[1]:16,rh=rm?+rm[2]:9;
   const v=local(p.video)?`<video src="${esc(p.video)}" controls autoplay playsinline ${tu?`poster="${esc(tu)}"`:''}></video>`:(vi?`<div class="embw"><div class="emb" style="aspect-ratio:${rw}/${rh};width:min(100%,calc(70vh*${rw}/${rh}))"><iframe src="${esc(vi.src)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${esc(p.title)}"></iframe></div></div>`:(tu?`<img src="${esc(tu)}" alt="${esc(altOf(p))}">`:''));
   const rows=[['Client',p.client],['Year',p.year],['My role',p.role],['Tools',p.tools]].filter(r=>r[1]);
-  ov(`<div class="player">${v}<div class="info"><span class="cat" style="color:var(--acc)">${esc(p.category)}</span><h3 style="font-size:28px">${esc(p.title)}</h3>${p.desc?`<p>${esc(p.desc)}</p>`:''}${rows.length?`<dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>`:''}${ext(p.link)?`<p><a class="btn pri" href="${esc(p.link)}" target="_blank" rel="noopener">${vi?'Open on '+esc(vi.name):'Watch the full film on '+esc(host(p.link))} ↗</a></p>`:''}${SLUG[p.id]?`<p><a href="projects/${esc(SLUG[p.id])}/" class="btn">Project page ↗</a></p>`:''}${p.excerpt?'<p class="hint">Short excerpt from the 2026 showreel.</p>':''}${vi&&vi.name==='Google Drive'?'<p class="hint">Video not loading? Use the button above to watch it on Google Drive.</p>':''}</div></div>`);
+  const L=curList(),k=L.findIndex(x=>x.id===p.id),nav=L.length>1?`<span class="pn"><button data-nav="-1" aria-label="Previous project">‹</button><button data-nav="1" aria-label="Next project">›</button></span>`:'';
+  CUR=p.id;
+  ov(`<div class="player">${v}<div class="info"><div class="pnav"><span class="cat" style="color:var(--acc)">${esc(p.category)}${p.ai?' · AI-assisted':''}${L.length>1?` · ${k+1} of ${L.length}`:''}</span>${nav}</div><h3 style="font-size:28px">${esc(p.title)}</h3>${p.desc?`<p>${esc(p.desc)}</p>`:''}${rows.length?`<dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>`:''}${ext(p.link)?`<p><a class="btn pri" href="${esc(p.link)}" target="_blank" rel="noopener">${vi?'Open on '+esc(vi.name):'Watch the full film on '+esc(host(p.link))} ↗</a></p>`:''}${SLUG[p.id]?`<p><a href="projects/${esc(SLUG[p.id])}/" class="btn">Project page ↗</a></p>`:''}${p.excerpt?'<p class="hint">Short excerpt from the 2026 showreel.</p>':''}${vi&&vi.name==='Google Drive'?'<p class="hint">Video not loading? Use the button above to watch it on Google Drive.</p>':''}</div></div>`);
 }
 function ov(html){const o=$('#ov');o.innerHTML='<button class="x" data-close aria-label="Close">✕</button>'+html;o.classList.add('on');document.body.style.overflow='hidden';o.querySelector('input,textarea,video,button')?.focus?.()}
-function closeOv(){const o=$('#ov');o.querySelectorAll('video').forEach(v=>v.pause());o.classList.remove('on');o.innerHTML='';document.body.style.overflow=''}
+function closeOv(){const o=$('#ov');o.querySelectorAll('video').forEach(v=>v.pause());o.classList.remove('on');o.innerHTML='';document.body.style.overflow='';CUR=null;if(OPENER&&document.contains(OPENER))OPENER.focus();OPENER=null}
 
 /* ---------- editing ---------- */
 function bar(){
@@ -247,7 +326,7 @@ ${fld('f_desc','The brief and what she did (2–3 lines)',p.desc,'area')}
 ${fld('f_link','Or link to the full film (YouTube, Vimeo, Behance, Google Drive)',p.link,'url','Must start with https://. Best for films over 20 MB.')}
 <label>Cover image (JPG/PNG/WebP)<input id="f_th" type="file" accept="image/jpeg,image/png,image/webp"></label>
 <span class="hint" id="tstat">${local(p.thumb)?'Cover set. Uploading a video makes a new cover automatically unless you add one here.':'If you upload a video, a cover is taken from it automatically.'}</span>
-<label class="chk"><input id="f_ex" type="checkbox" ${p.excerpt?'checked':''}> Mark as “Showreel excerpt”</label></fieldset>
+<label class="chk"><input id="f_ex" type="checkbox" ${p.excerpt?'checked':''}> Mark as “Showreel excerpt”</label><label class="chk"><input id="f_ai" type="checkbox" ${p.ai?'checked':''}> Show “AI-assisted” badge</label></fieldset>
 <p class="hint" id="perr" role="alert"></p>
 <div class="acts"><button type="button" data-close>Cancel</button><button class="pri" type="submit">Save project</button></div></form>`);
   $('#pf').addEventListener('submit',async e=>{
@@ -257,7 +336,7 @@ ${fld('f_link','Or link to the full film (YouTube, Vimeo, Behance, Google Drive)
     f.classList.add('busy');
     try{
       const vf=$('#f_vid').files[0],tf=$('#f_th').files[0];
-      const np={...p,title:t,category:$('#f_cat').value,client:gv('f_client'),year:gv('f_year'),role:gv('f_role'),tools:gv('f_tools'),desc:gv('f_desc'),link,excerpt:$('#f_ex').checked};
+      const np={...p,title:t,category:$('#f_cat').value,client:gv('f_client'),year:gv('f_year'),role:gv('f_role'),tools:gv('f_tools'),desc:gv('f_desc'),link,excerpt:$('#f_ex').checked,ai:$('#f_ai').checked};
       if(vf){if(vf.size>20*1048576)throw new Error('That video is over 20 MB. Compress it, or paste a YouTube/Vimeo link instead.');
         $('#vstat').textContent='Uploading video…';const r=await AS.upload(vf);np.video='/_blob/'+r.id;
         if(!tf){$('#tstat').textContent='Making a cover from the video…';const b=await grab(vf);if(b){const r2=await AS.upload(b);np.thumb='/_blob/'+r2.id}}}
@@ -275,10 +354,10 @@ function grab(file){return new Promise(res=>{const v=document.createElement('vid
 function editProfile(){
   const L=D.links||{};
   ov(`<form class="form" id="prf"><h3>Profile, about &amp; contact</h3>
-<fieldset><legend>Header</legend><div class="row">${fld('g_name','Name',D.name)}${fld('g_role','Current role',D.role)}</div>${fld('g_tag','Tagline',D.tagline)}${fld('g_intro','Intro line under the name',D.intro,'area')}
+<fieldset><legend>Header</legend><div class="row">${fld('g_name','Name',D.name)}${fld('g_role','Current role',D.role)}</div>${fld('g_tag','Tagline',D.tagline)}${fld('g_status','Availability line (leave empty to hide)',D.status||'')}${fld('g_intro','Intro line under the name',D.intro,'area')}
 ${fld('g_stats','Highlight numbers (one per line: number | label)',(D.stats||[]).map(s=>s.join(' | ')).join('\n'),'area')}</fieldset>
 <fieldset><legend>About</legend>${fld('g_about','About',D.about,'area')}${fld('g_loc','Based in',D.location)}
-${fld('g_skills','Skills (one per line)',D.skills.join('\n'),'area')}
+${fld('g_skills','Skills (one group per line: Group: skill, skill)',(D.skills||[]).map(g=>Array.isArray(g)?g[0]+': '+(g[1]||[]).join(', '):g).join('\n'),'area')}
 ${fld('g_tools','Tools (one group per line: Group: tool, tool)',D.tools.map(g=>g[0]+': '+g[1].join(', ')).join('\n'),'area')}</fieldset>
 <fieldset><legend>Contact &amp; links</legend><div class="row">${fld('g_email','Email',D.email,'email')}${fld('g_phone','Phone',D.phone)}</div>
 <label class="chk"><input id="g_sp" type="checkbox" ${D.showPhone?'checked':''}> Show phone number on the site</label>
@@ -290,9 +369,9 @@ ${fld('g_cv','CV link (e.g. Google Drive share link)',L.cv,'url','Links must sta
     try{
       const rf=$('#g_reel').files[0];
       if(rf){if(rf.size>20*1048576)throw new Error('Showreel is over 20 MB. Export a lighter version (about 2.5 Mbps at 1080p).');$('#rstat').textContent='Uploading showreel…';const r=await AS.upload(rf);D.reel='/_blob/'+r.id;const b=await grab(rf);if(b){const r2=await AS.upload(b);D.reelPoster='/_blob/'+r2.id}}
-      Object.assign(D,{name:gv('g_name')||D.name,role:gv('g_role'),tagline:gv('g_tag'),intro:gv('g_intro'),about:gv('g_about'),location:gv('g_loc'),email:gv('g_email'),phone:gv('g_phone'),showPhone:$('#g_sp').checked,
+      Object.assign(D,{name:gv('g_name')||D.name,role:gv('g_role'),status:gv('g_status'),tagline:gv('g_tag'),intro:gv('g_intro'),about:gv('g_about'),location:gv('g_loc'),email:gv('g_email'),phone:gv('g_phone'),showPhone:$('#g_sp').checked,
         stats:lines(gv('g_stats')).map(l=>{const [a,...b]=l.split('|');return [a.trim(),b.join('|').trim()]}),
-        skills:lines(gv('g_skills')),
+        skills:lines(gv('g_skills')).map(l=>{const i=l.indexOf(':');return i<0?l:[l.slice(0,i).trim(),l.slice(i+1).split(',').map(s=>s.trim()).filter(Boolean)]}),
         tools:lines(gv('g_tools')).map(l=>{const i=l.indexOf(':');return i<0?['Tools',l.split(',').map(s=>s.trim()).filter(Boolean)]:[l.slice(0,i).trim(),l.slice(i+1).split(',').map(s=>s.trim()).filter(Boolean)]}),
         links:{linkedin:gv('g_li'),behance:gv('g_be'),vimeo:gv('g_vi'),instagram:gv('g_ig'),cv:gv('g_cv')}});
       dirty=true;closeOv();render();
@@ -331,8 +410,9 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('button,[data-close]');if(!t)return;
   if(t.matches('[data-close]')&&!t.closest('form')?.classList.contains('busy')){closeOv();return}
   if(t.id==='playreel'){const v=$('#reel');t.remove();v.controls=true;v.play().catch(()=>{});return}
-  if(t.dataset.f){filter=t.dataset.f;render();return}
-  if(t.dataset.open){const p=D.projects.find(x=>x.id===t.dataset.open);if(p)openPlayer(p);return}
+  if(t.dataset.f){filter=t.dataset.f;const y=$('#work').getBoundingClientRect().top;const go=()=>{render();const w=$('#work');if(w)scrollBy(0,w.getBoundingClientRect().top-y)};(document.startViewTransition&&!RM.matches)?document.startViewTransition(go):go();return}
+  if(t.dataset.open){const p=D.projects.find(x=>x.id===t.dataset.open);if(p){OPENER=t;openPlayer(p)}return}
+  if(t.dataset.nav){stepPlayer(+t.dataset.nav);return}
   if(t.dataset.copy!=null){navigator.clipboard?.writeText(t.dataset.copy).then(()=>{t.textContent='Copied ✓'},()=>{t.textContent=t.dataset.copy});return}
   if(t.dataset.add){editProject(null,t.dataset.add);return}
   if(t.dataset.edit){editProject(t.dataset.edit);return}
@@ -347,7 +427,7 @@ document.addEventListener('click',e=>{
   else if(a==='discard'){D=JSON.parse(JSON.stringify(D0));dirty=false;render()}
   else if(a==='save')save();
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#ov').classList.contains('on'))closeOv()});
+document.addEventListener('keydown',e=>{if(!$('#ov').classList.contains('on'))return;if(e.key==='Escape')closeOv();else if(CUR&&(e.key==='ArrowRight'||e.key==='ArrowLeft')&&!e.target.closest('input,textarea,select')){e.preventDefault();stepPlayer(e.key==='ArrowRight'?1:-1)}});
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
 document.addEventListener('loadedmetadata',e=>{if(e.target.id==='reel'&&e.target.duration){const s=Math.round(e.target.duration);reelDur=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');const sm=document.querySelector('.play small');if(sm)sm.textContent='Showreel 2026 · '+reelDur}},true);
 render();

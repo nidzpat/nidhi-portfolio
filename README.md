@@ -39,7 +39,7 @@ Every change you commit goes live within about 2–3 minutes. GitHub runs `build
 {
   "id": "p8",                         // any unique short name
   "title": "Tata Motors launch explainer",
-  "category": "Explainer videos",     // must match one of the 4 categories exactly
+  "category": "Explainer Videos",     // must match one of the "categories" in site-data.js
   "client": "Tata Motors",
   "year": "2025",
   "role": "Storyboard, animation",
@@ -48,6 +48,7 @@ Every change you commit goes live within about 2–3 minutes. GitHub runs `build
   "video": "work/tata-explainer.mp4",
   "thumb": "work/tata-explainer.jpg",
   "link": "",                         // optional: full film on YouTube/Vimeo (https://...)
+  "ai": false,                        // true shows an "AI-assisted" badge on the card
   "excerpt": false
 }
 ```
@@ -67,6 +68,7 @@ Every change you commit goes live within about 2–3 minutes. GitHub runs `build
 These all live in `site-data.js`:
 
 - Name, role, tagline and intro
+- `"status"`: the availability line under her name (set it to `""` to hide it)
 - `"stats"`: the three highlight numbers
 - `"about"`, `"skills"` and `"tools"`
 - `"experience"` and `"education"`
