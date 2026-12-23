@@ -230,7 +230,7 @@ window.SITE = {
       "tools": "",
       "desc": "",
       "video": "",
-      "thumb": "",
+      "thumb": "work/last_stop.jpeg",
       "link": "https://vimeo.com/1257242811?share=copy&fl=sv&fe=ci",
       "excerpt": false
     },
