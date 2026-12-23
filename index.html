@@ -185,7 +185,8 @@ footer{padding:24px max(5vw,16px);color:var(--mut);font-size:14px;border-top:1px
 .hero h1{letter-spacing:-.02em}
 .stage{box-shadow:0 40px 100px -40px rgba(0,0,0,.65),0 0 0 1px color-mix(in srgb,var(--acc) 25%,transparent)}
 .stage .live{position:absolute;left:clamp(14px,2vw,24px);top:clamp(12px,2vw,20px);z-index:2;display:none;align-items:center;gap:8px;font:600 12px "DM Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.45);padding:7px 12px;border-radius:99px;backdrop-filter:blur(6px)}
-.stage.previewing .live{display:flex}.stage .live i{width:7px;height:7px;border-radius:50%;background:#ff5a4e;animation:pulse 2s infinite}
+.stage.previewing .live{display:flex}
+.stage.previewing .play{background:linear-gradient(180deg,transparent 70%,rgba(0,0,0,.35));cursor:pointer}.stage.previewing .play b{opacity:0;transform:scale(.6);pointer-events:none}.stage .play b{transition:opacity .4s,transform .4s}.stage .live i{width:7px;height:7px;border-radius:50%;background:#ff5a4e;animation:pulse 2s infinite}
 .feat{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(14px,1.6vw,20px);margin:8px 0 40px;position:relative;overflow:hidden}
 .feat::before{content:"";position:absolute;right:-120px;top:-120px;width:320px;height:320px;border-radius:50%;border:1px solid var(--line);pointer-events:none}
 .fimg{all:unset;cursor:pointer;position:relative;display:block;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#000}
@@ -334,9 +335,9 @@ document.addEventListener('pointermove',e=>{
 document.addEventListener('pointerleave',()=>document.querySelectorAll('.card.tilt').forEach(x=>{x.classList.remove('tilt');x.style.transform=''}));
 /* cursor dot: the orbit's peach dot follows the pointer and grows into "Play" over work */
 (()=>{if(RM.matches||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
-  document.documentElement.classList.add('hascur');const d=document.createElement('div');d.className='cur';d.setAttribute('aria-hidden','true');d.innerHTML='<b>Play</b>';document.body.appendChild(d);
+  document.documentElement.classList.add('hascur');const d=document.createElement('div');d.className='cur';d.setAttribute('aria-hidden','true');d.innerHTML='<b>Play</b>';const lab=d.querySelector('b');document.body.appendChild(d);
   let tx=-100,ty=-100,x=-100,y=-100;
-  const upd=()=>{const el=document.elementFromPoint(tx,ty);const t=el&&el.closest&&el.closest('.card .th,#playreel');d.classList.toggle('big',!!t&&!$('#ov').classList.contains('on'))};
+  const upd=()=>{const el=document.elementFromPoint(tx,ty);const t=el&&el.closest&&el.closest('.card .th,.fimg,#playreel');lab.textContent=(t&&t.id==='playreel'&&$('#stage').classList.contains('previewing'))?'Sound':'Play';d.classList.toggle('big',!!t&&!$('#ov').classList.contains('on'))};
   addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;tx=e.clientX;ty=e.clientY;d.classList.add('on');upd()},{passive:true});
   addEventListener('scroll',upd,{passive:true});document.addEventListener('click',()=>setTimeout(upd,50));
   document.addEventListener('pointerleave',()=>d.classList.remove('on'));

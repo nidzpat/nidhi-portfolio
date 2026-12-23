@@ -23,7 +23,7 @@ window.SITE = {
     "behance": "",
     "vimeo": "",
     "instagram": "",
-    "cv": ""
+    "cv": "https://nidhianimates.in/Nidhi-Patel-Motion-Design-Manager-CV.pdf"
   },
   "reel": "reel.mp4",
   "reelPoster": "poster.jpg",
