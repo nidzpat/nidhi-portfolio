@@ -186,6 +186,7 @@ footer{padding:24px max(5vw,16px);color:var(--mut);font-size:14px;border-top:1px
 .stage{box-shadow:0 40px 100px -40px rgba(0,0,0,.65),0 0 0 1px color-mix(in srgb,var(--acc) 25%,transparent)}
 .stage .live{position:absolute;left:clamp(14px,2vw,24px);top:clamp(12px,2vw,20px);z-index:2;display:none;align-items:center;gap:8px;font:600 12px "DM Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.45);padding:7px 12px;border-radius:99px;backdrop-filter:blur(6px)}
 .stage.previewing .live{display:flex}
+.stage .snd{position:absolute;left:clamp(14px,2vw,24px);top:clamp(12px,2vw,20px);z-index:3;display:none;align-items:center;gap:8px;font:600 12px "DM Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.55);padding:7px 12px;border:0;border-radius:99px;backdrop-filter:blur(6px);cursor:pointer}.stage.automuted .snd{display:flex}.stage .snd:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
 .stage.previewing .play{background:linear-gradient(180deg,transparent 70%,rgba(0,0,0,.35));cursor:pointer}.stage.previewing .play b{opacity:0;transform:scale(.6);pointer-events:none}.stage .play b{transition:opacity .4s,transform .4s}.stage .live i{width:7px;height:7px;border-radius:50%;background:#ff5a4e;animation:pulse 2s infinite}
 .feat{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(14px,1.6vw,20px);margin:8px 0 40px;position:relative;overflow:hidden}
 .feat::before{content:"";position:absolute;right:-120px;top:-120px;width:320px;height:320px;border-radius:50%;border:1px solid var(--line);pointer-events:none}
@@ -250,7 +251,7 @@ function render(){
 <section class="band hero" id="top"><svg class="orbit" viewBox="0 0 400 400" aria-hidden="true"><circle class="o" cx="200" cy="200" r="170"/><circle class="dot" cx="200" cy="30" r="7"/></svg>
 <div class="wrap"><div class="top"><div><h1><span class="ln"><span>${esc(first)}</span></span><span class="ln"><span>${esc(rest)}</span></span></h1><p class="role">${esc(D.role)}</p><p class="tag">${esc(D.tagline)}</p>${D.status?`<p class="status"><i aria-hidden="true"></i>${esc(D.status)}</p>`:''}</div>
 <div><p class="intro">${esc(D.intro)}</p><div class="cta"><a class="btn pri" href="#work">See the work</a><a class="btn" href="#contact">Get in touch</a><button class="secedit" data-a="profile">Edit profile</button></div></div></div>
-<div class="stage" id="stage">${local(D.reel)?`<video id="reel" aria-label="${esc(D.name)} motion design showreel" playsinline preload="metadata" ${local(D.reelPoster)?`poster="${esc(D.reelPoster)}"`:''} src="${esc(D.reel)}"></video><span class="live" aria-hidden="true"><i></i>Preview · click for sound</span><button class="play" id="playreel" aria-label="Play showreel with sound"><b><svg width="34" height="34" viewBox="0 0 24 24"><path d="M9 7l8 5-8 5z" fill="#fff"/></svg></b><small>Showreel 2026 · ${esc(fmtDur())}</small></button>`:`<div class="empty">Showreel coming soon</div>`}</div>
+<div class="stage" id="stage">${local(D.reel)?`<video id="reel" aria-label="${esc(D.name)} motion design showreel" playsinline preload="metadata" ${local(D.reelPoster)?`poster="${esc(D.reelPoster)}"`:''} src="${esc(D.reel)}"></video><span class="live" aria-hidden="true"><i></i>Preview · click for sound</span><button class="snd" id="sndon" type="button" aria-label="Turn showreel sound on"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 9l5 6M21 9l-5 6" stroke="#fff" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>Sound off · click for sound</button><button class="play" id="playreel" aria-label="Play showreel with sound"><b><svg width="34" height="34" viewBox="0 0 24 24"><path d="M9 7l8 5-8 5z" fill="#fff"/></svg></b><small>Showreel 2026 · ${esc(fmtDur())}</small></button>`:`<div class="empty">Showreel coming soon</div>`}</div>
 <div class="stats">${(D.stats||[]).map(s=>`<div><b data-n="${esc(s[0])}">${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('')}</div></div></section>
 ${toolList().length?`<div class="marq" aria-label="Tools: ${esc(toolList().join(', '))}" role="img"><div aria-hidden="true">${[0,1].map(()=>toolList().map(t=>`<span>${esc(t)}</span>`).join('')).join('')}</div></div>`:''}
 
@@ -302,7 +303,14 @@ function stepPlayer(d){const L=curList();if(!CUR||L.length<2)return;const i=L.fi
 /* once the reel plays with sound, mute it when it scrolls out of view; it keeps playing silently and stays muted on return */
 let MUTEOBS=null;
 function autoMute(v){const st=$('#stage');if(!st||!('IntersectionObserver' in window))return;MUTEOBS&&MUTEOBS.disconnect();
-  MUTEOBS=new IntersectionObserver(es=>es.forEach(e=>{if(e.intersectionRatio<0.35&&!v.muted)v.muted=true}),{threshold:[0,0.35]});MUTEOBS.observe(st)}
+  MUTEOBS=new IntersectionObserver(es=>es.forEach(e=>{if(e.intersectionRatio<0.35&&!v.muted){v.muted=true;st.classList.add('automuted')}}),{threshold:[0,0.35]});MUTEOBS.observe(st);
+  if(v.dataset.am)return;v.dataset.am=1;
+  const on=()=>{v.muted=false;st.classList.remove('automuted');if(v.paused)v.play().catch(()=>{})};
+  /* a click on the picture (not the controls bar) turns sound back on instead of pausing */
+  v.addEventListener('click',e=>{if(!st.classList.contains('automuted'))return;const r=v.getBoundingClientRect();if(e.clientY>r.bottom-56)return;e.preventDefault();on()});
+  $('#sndon')&&$('#sndon').addEventListener('click',e=>{e.stopPropagation();on()});
+  /* unmuting with the player's own speaker button clears the badge too */
+  v.addEventListener('volumechange',()=>{if(!v.muted)st.classList.remove('automuted')})}
 /* live, muted showreel preview in the hero (desktop, motion allowed, not on data saver) */
 function preview(){const v=$('#reel'),st=$('#stage');if(!v||!st||!$('#playreel'))return;
   const sd=navigator.connection&&navigator.connection.saveData;
