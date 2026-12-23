@@ -228,11 +228,11 @@ window.SITE = {
       "year": "",
       "role": "",
       "tools": "",
-      "desc": "",
+      "desc": "AI short film · Concept, direction & edit · ChatGPT, Gemini Flow, Premiere Pro. A moody 80-second cinematic short set on a rainy night drive. Concept and story by me. Frames generated in ChatGPT, animated in Gemini Flow, then edited, paced and sound-designed in Premiere Pro.",
       "video": "",
       "thumb": "work/last_stop.jpeg",
       "link": "https://vimeo.com/1257242811?share=copy&fl=sv&fe=ci",
-      "excerpt": false
+      "excerpt": true
     },
     {
       "id": "p1",
@@ -242,11 +242,11 @@ window.SITE = {
       "year": "",
       "role": "",
       "tools": "",
-      "desc": "",
+      "desc": "A vertical Mother's Day film that tells a mother's love as a recipe, with ingredients like "2 cups of strength". Made for social media.",
       "video": "",
       "thumb": "",
       "link": "https://www.youtube.com/shorts/P2bpZLNZmgY",
-      "excerpt": false
+      "excerpt": true
     },
     {
       "id": "p2",
@@ -256,11 +256,11 @@ window.SITE = {
       "year": "",
       "role": "",
       "tools": "",
-      "desc": "",
+      "desc": "A cosy holiday film in a handmade crochet style, with Santa, an elf and a gingerbread figure in a snowy village. Uses AI to recreate a tactile, craft look.",
       "video": "",
       "thumb": "",
       "link": "https://www.youtube.com/shorts/0us_2ceNiYw",
-      "excerpt": false
+      "excerpt": true
     },
     {
       "id": "p3",
@@ -270,11 +270,11 @@ window.SITE = {
       "year": "",
       "role": "",
       "tools": "",
-      "desc": "",
+      "desc": "Animates the order-tracking journey (in transit, out for delivery, delivered) to show how Order Assist works.",
       "video": "",
       "thumb": "",
       "link": "https://www.youtube.com/watch?v=LZOiPSC6pjA",
-      "excerpt": false
+      "excerpt": true
     },
     {
       "id": "p4",
@@ -284,11 +284,11 @@ window.SITE = {
       "year": "",
       "role": "",
       "tools": "",
-      "desc": "",
+      "desc": "Social video · Character animation · After Effects, Higgsfield (AI). A mixed-media character animation made for social media. AI-generated reference frames in Higgsfield set the look and composition. The character animation and compositing were done in After Effects.",
       "video": "",
       "thumb": "",
       "link": "https://www.youtube.com/shorts/6R2hxesiVb4",
-      "excerpt": false
+      "excerpt": true
     },
     {
       "id": "p5",
@@ -298,11 +298,11 @@ window.SITE = {
       "year": "",
       "role": "",
       "tools": "",
-      "desc": "",
+      "desc": "Art direction & animation · After Effects and Illustrator. 'Two colleagues brainstorm on a walk through the park…' . Shows character acting, walk cycles and scene composition.",
       "video": "",
       "thumb": "",
       "link": "https://www.youtube.com/watch?v=RZkcfsR0XfE",
-      "excerpt": false
+      "excerpt": true
     },
     {
       "id": "p6",
@@ -326,11 +326,11 @@ window.SITE = {
       "year": "",
       "role": "",
       "tools": "",
-      "desc": "",
+      "desc": "A short frame-by-frame skateboarding sequence. A craft study in timing, weight and motion.",
       "video": "",
       "thumb": "",
       "link": "https://www.youtube.com/shorts/xVkHMvaISvc",
-      "excerpt": false
+      "excerpt": true
     },
     {
       "id": "p8",
@@ -340,11 +340,11 @@ window.SITE = {
       "year": "",
       "role": "",
       "tools": "",
-      "desc": "",
+      "desc": "Motion graphics and on-screen text added to live-action footage for a consumer banking",
       "video": "",
       "thumb": "",
       "link": "https://youtu.be/Df2ZfurVk5k?si=vWExVlOxEIThsupM",
-      "excerpt": false
+      "excerpt": true
     },
     {
       "id": "p9",
@@ -354,11 +354,11 @@ window.SITE = {
       "year": "",
       "role": "",
       "tools": "",
-      "desc": "",
+      "desc": "A punchy collage-style explainer on why video builds trust and works better than text, mixing cut-out photography with bold graphic shapes.",
       "video": "",
       "thumb": "",
       "link": "https://www.youtube.com/watch?v=Ax1hweU0YGs",
-      "excerpt": false
+      "excerpt": true
     },
     {
       "id": "p10",
@@ -368,11 +368,11 @@ window.SITE = {
       "year": "",
       "role": "",
       "tools": "",
-      "desc": "",
+      "desc": "A character-led explainer that walks through Qoalesce's platform with clean UI animation.",
       "video": "",
       "thumb": "",
       "link": "https://www.youtube.com/watch?v=rHn-OxleyKI",
-      "excerpt": false
+      "excerpt": true
     },
     {
       "id": "p11",
@@ -382,11 +382,12 @@ window.SITE = {
       "year": "",
       "role": "",
       "tools": "",
-      "desc": "",
+      "desc": "A 2D animated film for DCB Remit, showing families celebrating festivals and special occasions across oceans through easy money transfers.
+",
       "video": "",
       "thumb": "",
       "link": "https://www.youtube.com/watch?v=V8-NVelIJtQ",
-      "excerpt": false
+      "excerpt": true
     }
   ]
 };
