@@ -299,6 +299,10 @@ const toolList=()=>(D.tools||[]).flatMap(g=>Array.isArray(g)?(g[1]||[]):[g]).map
 const curList=()=>filter==='All'?D.categories.flatMap(c=>D.projects.filter(p=>p.category===c)).concat(D.projects.filter(p=>!D.categories.includes(p.category))):D.projects.filter(p=>p.category===filter);
 function stepPlayer(d){const L=curList();if(!CUR||L.length<2)return;const i=L.findIndex(x=>x.id===CUR);const n=L[(i+d+L.length)%L.length];if(n){$('#ov').querySelectorAll('video').forEach(v=>v.pause());openPlayer(n)}}
 
+/* once the reel plays with sound, mute it when it scrolls out of view; it keeps playing silently and stays muted on return */
+let MUTEOBS=null;
+function autoMute(v){const st=$('#stage');if(!st||!('IntersectionObserver' in window))return;MUTEOBS&&MUTEOBS.disconnect();
+  MUTEOBS=new IntersectionObserver(es=>es.forEach(e=>{if(e.intersectionRatio<0.35&&!v.muted)v.muted=true}),{threshold:[0,0.35]});MUTEOBS.observe(st)}
 /* live, muted showreel preview in the hero (desktop, motion allowed, not on data saver) */
 function preview(){const v=$('#reel'),st=$('#stage');if(!v||!st||!$('#playreel'))return;
   const sd=navigator.connection&&navigator.connection.saveData;
@@ -464,7 +468,7 @@ async function save(){
 document.addEventListener('click',e=>{
   const t=e.target.closest('button,[data-close]');if(!t)return;
   if(t.matches('[data-close]')&&!t.closest('form')?.classList.contains('busy')){closeOv();return}
-  if(t.id==='playreel'){const v=$('#reel');t.remove();$('#stage').classList.remove('previewing');v.loop=false;v.muted=false;v.currentTime=0;v.controls=true;v.play().catch(()=>{});return}
+  if(t.id==='playreel'){const v=$('#reel');t.remove();$('#stage').classList.remove('previewing');v.loop=true;v.muted=false;v.currentTime=0;v.controls=true;v.play().catch(()=>{});autoMute(v);return}
   if(t.dataset.f){filter=t.dataset.f;const y=$('#work').getBoundingClientRect().top;const go=()=>{render();const w=$('#work');if(w)scrollBy(0,w.getBoundingClientRect().top-y)};(document.startViewTransition&&!RM.matches)?document.startViewTransition(go):go();return}
   if(t.dataset.open){const p=D.projects.find(x=>x.id===t.dataset.open);if(p){OPENER=t;openPlayer(p)}return}
   if(t.dataset.nav){stepPlayer(+t.dataset.nav);return}
