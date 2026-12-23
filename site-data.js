@@ -41,6 +41,24 @@ window.SITE = {
       "video formats, from 2D character work to generative AI"
     ]
   ],
+  "process": [
+    [
+      "Brief & script",
+      "Get to the core message, audience and tone, then shape the script into a clear story."
+    ],
+    [
+      "Storyboard & style",
+      "Storyboards and style frames, using AI to explore looks and references quickly."
+    ],
+    [
+      "Animate & build",
+      "2D animation and motion graphics in After Effects, with AI-generated visuals where they add value."
+    ],
+    [
+      "Review & deliver",
+      "Creative reviews, client feedback rounds and final cuts for every format and platform."
+    ]
+  ],
   "skills": [
     [
       "Motion Design",
@@ -234,6 +252,7 @@ window.SITE = {
       "thumb": "work/last_stop.jpeg",
       "link": "https://vimeo.com/1257242811?share=copy&fl=sv&fe=ci",
       "ai": true,
+      "featured": true,
       "excerpt": false
     },
     {
@@ -249,7 +268,8 @@ window.SITE = {
       "thumb": "work/mothers-day-cover.jpg",
       "link": "https://www.youtube.com/shorts/P2bpZLNZmgY",
       "ai": true,
-      "excerpt": false
+      "excerpt": false,
+      "featured": false
     },
     {
       "id": "p2",
@@ -264,7 +284,8 @@ window.SITE = {
       "thumb": "work/christmas-crochet-cover.jpg",
       "link": "https://www.youtube.com/shorts/0us_2ceNiYw",
       "ai": true,
-      "excerpt": false
+      "excerpt": false,
+      "featured": false
     },
     {
       "id": "p3",
@@ -278,8 +299,9 @@ window.SITE = {
       "video": "",
       "thumb": "",
       "link": "https://www.youtube.com/watch?v=LZOiPSC6pjA",
+      "ai": false,
       "excerpt": false,
-      "ai": false
+      "featured": false
     },
     {
       "id": "p4",
@@ -294,7 +316,8 @@ window.SITE = {
       "thumb": "",
       "link": "https://www.youtube.com/shorts/6R2hxesiVb4",
       "ai": true,
-      "excerpt": false
+      "excerpt": false,
+      "featured": false
     },
     {
       "id": "p5",
@@ -308,8 +331,9 @@ window.SITE = {
       "video": "",
       "thumb": "",
       "link": "https://www.youtube.com/watch?v=RZkcfsR0XfE",
+      "ai": false,
       "excerpt": false,
-      "ai": false
+      "featured": false
     },
     {
       "id": "p6",
@@ -323,8 +347,9 @@ window.SITE = {
       "video": "",
       "thumb": "",
       "link": "https://www.youtube.com/watch?v=96l9UuZJ27M",
+      "ai": false,
       "excerpt": false,
-      "ai": false
+      "featured": false
     },
     {
       "id": "p7",
@@ -338,8 +363,9 @@ window.SITE = {
       "video": "",
       "thumb": "",
       "link": "https://www.youtube.com/shorts/xVkHMvaISvc",
+      "ai": false,
       "excerpt": false,
-      "ai": false
+      "featured": false
     },
     {
       "id": "p8",
@@ -353,8 +379,9 @@ window.SITE = {
       "video": "",
       "thumb": "",
       "link": "https://youtu.be/Df2ZfurVk5k?si=vWExVlOxEIThsupM",
+      "ai": false,
       "excerpt": false,
-      "ai": false
+      "featured": false
     },
     {
       "id": "p9",
@@ -368,8 +395,9 @@ window.SITE = {
       "video": "",
       "thumb": "",
       "link": "https://www.youtube.com/watch?v=Ax1hweU0YGs",
+      "ai": false,
       "excerpt": false,
-      "ai": false
+      "featured": false
     },
     {
       "id": "p10",
@@ -383,8 +411,9 @@ window.SITE = {
       "video": "",
       "thumb": "",
       "link": "https://www.youtube.com/watch?v=rHn-OxleyKI",
+      "ai": false,
       "excerpt": false,
-      "ai": false
+      "featured": false
     },
     {
       "id": "p11",
@@ -398,8 +427,9 @@ window.SITE = {
       "video": "",
       "thumb": "",
       "link": "https://www.youtube.com/watch?v=V8-NVelIJtQ",
+      "ai": false,
       "excerpt": false,
-      "ai": false
+      "featured": false
     }
   ]
 };
