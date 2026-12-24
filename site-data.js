@@ -95,6 +95,7 @@ window.SITE = {
         "AI Image Generation",
         "AI Video Generation",
         "AI-Assisted Visual Development",
+        "AI Voiceover Generation",
         "AI Production Workflows"
       ]
     ]
@@ -116,7 +117,9 @@ window.SITE = {
         "Higgsfield",
         "ChatGPT",
         "Gemini",
-        "Gemini Flow"
+        "Gemini Flow",
+        "ElevenLabs",
+        "Artlist (AI voiceover)"
       ]
     ]
   ],
